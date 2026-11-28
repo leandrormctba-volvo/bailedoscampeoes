@@ -13,7 +13,9 @@
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * R); cv.height = Math.round(H * R);
     cx.setTransform(R, 0, 0, R, 0, 0);
-    const n = Math.round(Math.min(420, Math.max(160, W * H / 5200)));
+    // no celular, menos brilhos (economiza memória e bateria)
+    const cel = matchMedia('(pointer: coarse)').matches;
+    const n = cel ? 120 : Math.round(Math.min(420, Math.max(160, W * H / 5200)));
     while (parts.length < n) parts.push(make(true));
     parts.length = n;
   }
@@ -53,7 +55,7 @@
       }
     }
     cx.globalCompositeOperation = 'source-over';
-    requestAnimationFrame(frame);
+    if (!document.documentElement.classList.contains('still')) requestAnimationFrame(frame); // no PDF: desenha uma vez só
   }
   function check() {
     const act = !!document.querySelector('.slide.active.t-gala');

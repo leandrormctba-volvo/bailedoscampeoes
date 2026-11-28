@@ -10,6 +10,7 @@
 (function () {
   const D = window.DECK;
   const V = n => 'video/' + n + '.mp4?v=2'; // ?v=2: força baixar a versão nova dos vídeos
+  const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
 
   // premiados: box 3D com a modalidade no lugar da foto
   window.O2_SPORTBOX = true;
@@ -21,7 +22,7 @@
 
   // 2) vídeo do slide 4 = compilado das modalidades
   const vi = D.findIndex(s => s.type === 'video');
-  if (vi >= 0) D[vi] = { type: 'vfile', src: V('compilado'), title: 'Modalidades 2026' };
+  if (vi >= 0) D[vi] = { type: 'vfile', src: V('compilado'), poster: P('compilado'), title: 'Confiram um pouco do nosso ano esportivo' };
 
   // 3) vídeo de cada modalidade antes dos premiados
   //    chave = nome do esporte no data.js (campo sport)
@@ -43,14 +44,14 @@
   D.forEach(s => {
     const k = s.sport && VIDEOS[s.sport];
     if (k) {
-      out.push({ type: 'vfile', src: V(k), title: s.sport });
+      out.push({ type: 'vfile', src: V(k), poster: P(k), title: s.sport });
       // foto dos premiados = um quadro do próprio vídeo (pasta img/videos), no lugar da foto antiga
       s = Object.assign({}, s);
       if (s.type === 'champs') s.photo = 'img/videos/' + k + '.jpg'; else s.img = 'img/videos/' + k + '.jpg';
     }
     out.push(s);
     if (s.type === 'team' && s.sport === 'Fut-7')
-      EXTRAS_DEPOIS_DO_FUT7.forEach(([f, t]) => out.push({ type: 'vfile', src: V(f), title: t }));
+      EXTRAS_DEPOIS_DO_FUT7.forEach(([f, t]) => out.push({ type: 'vfile', src: V(f), poster: P(f), title: t }));
   });
   window.DECK = out;
 })();

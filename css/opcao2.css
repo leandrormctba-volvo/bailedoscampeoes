@@ -197,3 +197,46 @@ body:has(.slide.active.t-gala) .brand img { height: calc(66px * var(--k, 1)); }
 .sbteam .teamname { margin-top: 10px; }
 .portrait .sb { grid-template-columns: 1fr; gap: 50px; align-content: start; padding-top: 30px; }
 .portrait .sbox { height: 420px; }
+
+/* ============ CELULAR EM PÉ: ajustes finos ============ */
+/* selo "Melhores do Ano" centralizado logo abaixo do logo Associação Volvo (não ficam um em cima do outro) */
+.portrait .o2-corner { left: 0; right: 0; justify-content: center; top: 120px; font-size: 30px; }
+.portrait .slide { padding-top: 210px; padding-bottom: 150px; }
+/* capa: emblema no meio da altura */
+.portrait .t-gala .gala { top: 50%; transform: translateY(-58%); }
+/* premiados: box reto (sem inclinação), na largura toda; tudo centralizado na altura */
+.portrait .sb { grid-template-columns: 1fr; gap: 56px; align-content: center; height: 100%; padding: 0; }
+.portrait .sbox { height: 400px; perspective: none; margin-right: 30px; }
+.portrait .sbox-face { transform: none; padding: 30px; }
+.portrait .sbox-ic { width: 110px; height: 110px; }
+.portrait .sbox-t { font-size: 96px; margin-top: 18px; }
+.portrait .sbox-t.long { font-size: 78px; }
+.portrait .race.sb .racecols { gap: 22px; }
+.portrait .race.sb .racecol h3 { font-size: 50px; }
+.portrait .race.sb .runner { padding: 10px 14px; gap: 14px; }
+.portrait .race.sb .runner b { font-size: 26px; line-height: 1.15; }
+.portrait .race.sb .runner span span { font-size: 21px; }
+.portrait .race.sb .runner .md { width: 52px; height: 52px; font-size: 20px; flex: 0 0 auto; }
+.portrait .sb .plates { gap: 20px; }
+.portrait .sbteam { text-align: left; }
+.portrait .sbteam .members { gap: 14px; }
+.portrait .sbteam .members span { font-size: 28px; padding: 10px 20px; }
+.portrait .sbteam .teamlbl { font-size: 28px; }
+
+/* ============ MODO "PARADO" (?still=1) — usado para gerar o PDF ============ */
+.still #hud { display: none !important; }
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+.still .rv, .still .zoomIn { opacity: 1 !important; transform: none !important; }
+.still .slide.active { transform: none !important; }
+/* vídeo no PDF: mostra a capa do vídeo com a etiqueta "Vídeo" */
+.vlabel { display: none; }
+.still .vlabel { display: flex; align-items: center; gap: 14px; position: absolute; left: 60px; top: 46px; z-index: 3;
+  padding: 12px 26px 12px 16px; border-radius: 40px; background: rgba(4,24,31,.82); border: 2px solid var(--gold);
+  font-weight: 800; font-size: 28px; letter-spacing: .04em; color: #fff; }
+.still .vlabel i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #0b0d12; font-style: normal; font-size: 20px; padding-left: 3px; }
+/* botão Baixar PDF na barra de controles */
+#hud #bPdf { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 9px; font-size: 16px; font-weight: 800;
+  text-decoration: none; color: #0b0d12; background: var(--gold); white-space: nowrap; }
+#hud #bPdf:hover { filter: brightness(1.1); }
+/* aberturas "Modalidades": título um pouco mais baixo para não encostar no logo de cima */
+html:not(.portrait) .t-divider .txt { top: 110px; }

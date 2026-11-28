@@ -8,6 +8,9 @@
   fontsReady.then(init);
 
   function init() {
+  // ?still=1 (para o PDF): cada slide aparece já completo, sem animação, sem confete e sem tocar vídeo
+  const STILL = new URLSearchParams(location.search).has('still');
+  if (STILL) document.documentElement.classList.add('still');
   const D = window.DECK;
   const host = document.getElementById('slides');
   // imagem do slide: ilustração gerada (art) ou arquivo (img)
@@ -139,7 +142,8 @@
     image: s => `<img class="fullimg" src="${s.img}" alt="${esc(s.alt || '')}">`,
 
     // vídeo (arquivo) ocupando a tela toda; toca sozinho ao entrar no slide
-    vfile: s => `<video class="vfull" src="${s.src}" preload="none" playsinline title="${esc(s.title || '')}"></video>`,
+    vfile: s => `<video class="vfull" src="${s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline title="${esc(s.title || '')}"></video>
+      <div class="vlabel"><i>▶</i>Vídeo · ${esc(s.title || '')}</div>`,
 
     photo: s => `
       <div class="photoslide top">
@@ -324,11 +328,11 @@
     s.classList.add('active');
     // reinicia animações
     s.querySelectorAll('.rv,.zoomIn,.frame,.bgimg').forEach(el => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; });
-    s.querySelectorAll('[data-count]').forEach(countUp);
+    s.querySelectorAll('[data-count]').forEach(el => STILL ? (el.textContent = (el.dataset.pre || '') + (+el.dataset.count).toLocaleString('pt-BR')) : countUp(el));
     const type = s.dataset.type;
-    if (type === 'champs' || type === 'team' || type === 'final' || type === 'race') setTimeout(confetti, 500);
+    if (!STILL && (type === 'champs' || type === 'team' || type === 'final' || type === 'race')) setTimeout(confetti, 500);
     if (type === 'video') playCurrent(); else stopVideos();
-    playFile(s);
+    if (!STILL) playFile(s);
     prog.style.width = ((cur + 1) / slides.length * 100) + '%';
     counter.textContent = `${cur + 1} / ${slides.length}`;
     history.replaceState(null, '', '#' + (cur + 1));
@@ -354,6 +358,11 @@
   // baixa todos os vídeos em segundo plano, um por vez e na ordem da apresentação,
   // para que estejam inteiros no computador quando chegar a vez de cada um (sem travar)
   (async function baixarVideos() {
+    if (new URLSearchParams(location.search).has('nofetch')) return; // capturas/PDF: não baixa os vídeos
+    // celular/tablet: NÃO baixa tudo antes (guardar ~125 MB de vídeo na memória faz o navegador do celular travar);
+    // lá cada vídeo carrega só quando chega a vez dele
+    const pouco = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 900 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+    if (pouco) return;
     for (const v of files) {
       try {
         const blob = await (await fetch(v.getAttribute('src'))).blob();
@@ -451,7 +460,7 @@
   // esconde os controles quando o mouse fica parado
   const hud = document.getElementById('hud'); let hT;
   function wake() { hud.classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(hT); hT = setTimeout(() => { hud.classList.add('hide'); document.body.style.cursor = 'none'; }, 2500); }
-  addEventListener('mousemove', wake); wake();
+  addEventListener('mousemove', wake); addEventListener('touchstart', wake, { passive: true }); wake(); // no celular: aparece ao tocar
 
   window.__go = n => go(n - 1);
   // window.START_AT_BEGINNING (definido no HTML): ao atualizar a página, sempre volta ao slide 1
