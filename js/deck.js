@@ -43,6 +43,12 @@
   const sportIcon = n => /corrida/i.test(n) ? 'corrida' : /mesa/i.test(n) ? 'pingpong' : /tênis/i.test(n) ? 'tenis' : /poker/i.test(n) ? 'poker'
     : /futev/i.test(n) ? 'futevolei' : /vôlei/i.test(n) ? 'volei' : /truco/i.test(n) ? 'truco' : /xadrez/i.test(n) ? 'xadrez'
     : /basquete/i.test(n) ? 'basquete' : /futsal/i.test(n) ? 'futsal' : /fut/i.test(n) ? 'fut7' : '';
+  // lista de campeões (Opção 2): medalha + nome grande + detalhe; 1 ou 2 colunas
+  const CLIST = cols => `
+    <div class="racecols c${cols.length}${cols.some(c => c.rows.length > 4) ? ' many' : ''}">${cols.map((c, ci) => `
+      <div class="racecol">${c.title ? `<h3 class="rv" ${d(3 + ci)}>${esc(c.title)}</h3>` : ''}
+        ${c.rows.map((r, ri) => `<div class="runner rv" ${d(4 + ri + ci * 4)}><span class="md p${r[2] || 1}">${r[2] || 1}º</span><span><b>${esc(r[0]).replace(/\n/g, '<br>')}</b><span>${esc(r[1])}</span></span></div>`).join('')}
+      </div>`).join('')}</div>`;
   const SBOX = s => `
     <div class="sbox zoomIn" ${d(1)}><div class="sbox-face">
       <div class="sbox-ic">${icon(sportIcon(s.sport))}</div>
@@ -200,8 +206,9 @@
             <div class="lbl">${bronze ? '3º LUGAR' : silver ? 'VICE' : 'CAMPEÃO'}</div>
           </div>`;
       }).join('');
+      // Opção 2: mesmo formato da lista da Corrida (medalha + nome grande), uma coluna
       if (window.O2_SPORTBOX) return `
-      <div class="champs cp sb">${SBOX(s)}<div class="plates n${n}">${plates}</div></div>`;
+      <div class="race sb sbl">${SBOX(s)}${CLIST([{ title: '', rows: s.people.map(p => [p.name, p.detail, p.place]) }])}</div>`;
       return `
       <div class="champs cp">
         <div class="top"><div><div class="h2 rv" ${d(1)}>${esc(s.sport)}</div></div>
@@ -214,12 +221,7 @@
     },
 
     race: s => window.O2_SPORTBOX ? `
-      <div class="race sb">${SBOX(s)}
-        <div class="racecols">${s.cols.map((c, ci) => `
-          <div class="racecol"><h3 class="rv" ${d(3 + ci)}>${esc(c.title)}</h3>
-            ${c.rows.map((r, ri) => `<div class="runner rv" ${d(4 + ri + ci * 5)}><span class="md p${r[2] || 1}">${r[2] || 1}º</span><span><b>${esc(r[0])}</b><span>${esc(r[1])}</span></span></div>`).join('')}
-          </div>`).join('')}</div>
-      </div>` : `
+      <div class="race sb sbl">${SBOX(s)}${CLIST(s.cols)}</div>` : `
       <div class="race">
         <div><div class="h2 rv" ${d(1)}>${esc(s.sport)}</div>
           <div class="bigframe zoomIn" ${d(2)} style="height:600px"><img src="${pic(s, 1.28)}" alt=""></div></div>
