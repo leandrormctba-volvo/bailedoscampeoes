@@ -11,6 +11,10 @@
   // ?still=1 (para o PDF): cada slide aparece já completo, sem animação, sem confete e sem tocar vídeo
   const STILL = new URLSearchParams(location.search).has('still');
   if (STILL) document.documentElement.classList.add('still');
+  // MODO LEVE (celular/tablet, ou ?lite=1): o iPhone fecha a página se ela usar memória demais.
+  // Então só ficam montados o slide atual, o anterior e o próximo; cada vídeo só carrega
+  // quando o slide dele abre e é apagado da memória ao sair.
+  const LITE = !STILL && (matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('lite'));
   const D = window.DECK;
   const host = document.getElementById('slides');
   // imagem do slide: ilustração gerada (art) ou arquivo (img)
@@ -148,7 +152,7 @@
     image: s => `<img class="fullimg" src="${s.img}" alt="${esc(s.alt || '')}">`,
 
     // vídeo (arquivo) ocupando a tela toda; toca sozinho ao entrar no slide
-    vfile: s => `<video class="vfull" src="${s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline title="${esc(s.title || '')}"></video>
+    vfile: s => `<video class="vfull" ${LITE ? 'data-src' : 'src'}="${s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline title="${esc(s.title || '')}"></video>
       <div class="vlabel"><i>▶</i>Vídeo · ${esc(s.title || '')}</div>`,
 
     photo: s => `
@@ -258,9 +262,21 @@
       </div>`
   };
 
+  const HTML = D.map(s => R[s.type](s));
   host.innerHTML = D.map((s, i) =>
-    `<section class="slide t-${s.type}" data-i="${i}" data-type="${s.type}">${R[s.type](s)}</section>`).join('');
+    `<section class="slide t-${s.type}" data-i="${i}" data-type="${s.type}">${LITE ? '' : HTML[i]}</section>`).join('');
   const slides = [...host.children];
+
+  // apaga um vídeo da memória (no iPhone, pausar não basta: o vídeo continua ocupando memória)
+  function release(v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }
+  // modo leve: monta o slide i e os vizinhos; desmonta o resto
+  function mount(i) {
+    slides.forEach((sl, j) => {
+      const near = Math.abs(j - i) <= 1, filled = sl.dataset.m === '1';
+      if (near && !filled) { sl.innerHTML = HTML[j]; sl.dataset.m = '1'; }
+      if (!near && filled) { sl.querySelectorAll('video').forEach(release); sl.innerHTML = ''; sl.dataset.m = ''; }
+    });
+  }
 
   // vídeo
   const playerEl = document.getElementById('player');
@@ -324,6 +340,10 @@
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === cur) return;
+    if (LITE) {
+      if (cur >= 0) slides[cur].querySelectorAll('video').forEach(release); // saiu do vídeo: libera a memória
+      mount(i);
+    }
     if (cur >= 0) slides[cur].classList.remove('active');
     cur = i;
     const s = slides[cur];
@@ -356,7 +376,8 @@
   // ao entrar: começa do início e toca (com som; se o navegador bloquear, toca sem som);
   // ao sair: pausa. O próximo vídeo já vai sendo carregado.
   const files = [...document.querySelectorAll('video.vfull')];
-  files.forEach(v => v.addEventListener('ended', () => { if (auto && slides[cur].contains(v)) next(); }));
+  // vídeo terminou (modo automático) → próximo slide; vale também para vídeos montados depois (modo leve)
+  host.addEventListener('ended', e => { if (auto && e.target.matches('video.vfull') && slides[cur].contains(e.target)) next(); }, true);
   // baixa todos os vídeos em segundo plano, um por vez e na ordem da apresentação,
   // para que estejam inteiros no computador quando chegar a vez de cada um (sem travar)
   (async function baixarVideos() {
@@ -375,11 +396,13 @@
     }
   })();
   function playFile(s) {
-    files.forEach(v => { if (!s.contains(v)) v.pause(); });
+    host.querySelectorAll('video.vfull').forEach(v => { if (!s.contains(v)) v.pause(); });
     const v = s.querySelector('video.vfull');
-    const nxt = slides[cur + 1] && slides[cur + 1].querySelector('video.vfull');
+    // computador: o próximo vídeo já vai carregando. Celular: não (economiza memória)
+    const nxt = !LITE && slides[cur + 1] && slides[cur + 1].querySelector('video.vfull');
     if (nxt) nxt.preload = 'auto';
     if (!v) return;
+    if (LITE && !v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; // só agora carrega o vídeo
     // tela cheia de verdade (quando a troca de slide veio de um clique ou tecla)
     if (!document.fullscreenElement && document.documentElement.requestFullscreen)
       document.documentElement.requestFullscreen().catch(() => {});
