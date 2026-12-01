@@ -310,3 +310,49 @@ html:not(.portrait) .sbox-k { font-size: 20px; }
 .items.dense.n6 .item .n, .items.dense.n4 .item .n { font-size: 26px; margin-top: 14px; padding: 6px 18px; }
 .portrait .items.dense.n6, .portrait .items.dense.n4 { grid-template-columns: 1fr; gap: 22px; }
 .portrait .items.dense.n6 .item, .portrait .items.dense.n4 .item { min-height: 0; }
+
+/* ============ FONTE VOLVO NOVUM 3.1 ============
+   Usa a fonte instalada no computador (máquinas Volvo). Os arquivos da fonte NÃO são publicados
+   (são da Volvo, com licença). Onde ela não estiver instalada (ex.: celular), entram Anton/Montserrat. */
+@font-face { font-family: 'AV Titulo'; font-weight: 100 900; src: local('Volvo Novum 3.1 Bold'), local('VolvoNovum3-Bold'); }
+@font-face { font-family: 'AV Texto'; font-weight: 100 350; src: local('Volvo Novum 3.1 Light'), local('VolvoNovum3-Light'); }
+@font-face { font-family: 'AV Texto'; font-weight: 351 550; src: local('Volvo Novum 3.1 Regular'), local('VolvoNovum3-Regular'); }
+@font-face { font-family: 'AV Texto'; font-weight: 551 1000; src: local('Volvo Novum 3.1 Bold'), local('VolvoNovum3-Bold'); }
+:root { --title: 'AV Titulo', 'Anton', 'Montserrat', Impact, sans-serif; --font: 'AV Texto', 'Montserrat', 'Segoe UI', Arial, sans-serif; }
+.g-word, .g-rule span { font-family: 'AV Texto', 'Inter', 'Montserrat', Arial, sans-serif; }
+.vpause { font-family: var(--font); }
+
+/* ============ LOGO ASSOCIAÇÃO VOLVO: mais baixo, branco e menos transparente ============ */
+.brand { top: calc(78px * var(--k, 1)); opacity: .95; }
+.brand img { filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
+.slide { padding-top: 170px; }
+html:not(.portrait) .t-divider .txt { top: 165px; }
+.portrait .brand { top: calc(70px * var(--k, 1)); }
+.portrait .o2-corner { top: 150px; }
+.portrait .slide { padding-top: 240px; }
+
+/* Nosso time: foto um pouco menor (o logo desceu) */
+.photoslide.top .bigframe { width: 960px; height: 700px; }
+
+/* botão pausar/continuar: escondido, aparece só ao mexer o mouse (ou tocar na tela) */
+.vpause { transition: opacity .4s; }
+html.idle .vpause { opacity: 0 !important; pointer-events: none; }
+
+/* CAPA: logo no alto (igual aos outros slides), emblema mais abaixo e sem encostar no logo */
+body:has(.slide.active.t-gala) .brand { top: calc(78px * var(--k, 1)); bottom: auto; opacity: .95; }
+body:has(.slide.active.t-gala) .brand img { height: calc(56px * var(--k, 1)); }
+.t-gala .gala { top: 215px; }
+.t-gala .g-star { width: 260px; height: 230px; }
+.t-gala .g-star .star-svg { width: 210px; height: 210px; }
+.t-gala .g-word { font-size: 180px; }
+.portrait .t-gala .gala { top: 50%; transform: translateY(-46%); }
+/* linha de detalhe dentro do cartão (ex.: temas da Cozinha Fácil): sem negrito, menor e em outra cor */
+.item .d { display: block; margin-top: 8px; font-size: .72em; font-weight: 400; line-height: 1.3; color: #bfeff2; }
+.items.dense .item .d { font-size: 27px; }
+/* nome da modalidade no box: a Volvo Novum é mais larga que a Anton */
+html:not(.portrait) .sbox-t { font-size: 74px; line-height: 1.02; }
+html:not(.portrait) .sbox-t.long { font-size: 56px; }
+.sbox-t { overflow-wrap: anywhere; }
+/* celular: lista das aberturas "Modalidades" em uma coluna (nomes longos cabem) */
+.portrait .mlist { grid-template-columns: 1fr !important; width: auto !important; max-width: 100%; }
+.portrait .mlist span { white-space: normal; }

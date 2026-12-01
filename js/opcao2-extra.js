@@ -35,7 +35,9 @@
   const mi = D.findIndex(s => s.type === 'list' && s.title === 'Melhorias');
   if (ai >= 0) {
     const nov = D[ai].items.filter(it => /novidade/i.test(it[2] || ''));
-    D[ai] = Object.assign({}, D[ai], { title: 'Atividades em destaque', items: D[ai].items.filter(it => !/novidade/i.test(it[2] || '')) });
+    D[ai] = Object.assign({}, D[ai], { title: 'Atividades em destaque', items: D[ai].items.filter(it => !/novidade/i.test(it[2] || ''))
+      // Cozinha Fácil: nome com dois pontos e, embaixo (sem negrito, letra menor), as edições realizadas
+      .map(it => /cozinha f/i.test(it[1]) ? [it[0], 'Cozinha Fácil:', it[2], 'Sushi, Pizza, Cozinha Kids e Panetone'] : it) });
     const novSlide = { type: 'list', variant: 'dense', title: 'Novidades',
       items: nov.map(it => [it[0], it[1], (it[2] || '').replace(/novidade\s*·?\s*/i, '') || 'Novidade em 2026']) };
     if (mi >= 0) D[mi] = novSlide; else D.splice(ai + 1, 0, novSlide);
@@ -63,11 +65,11 @@
     'Truco': 'truco',
     'Xadrez': 'xadrez',
     'Basquete 3x3': 'basquete',
-    'Fut-7': 'fut7'
+    'Fut-7 Feminino': 'fut7-feminino',
+    'Fut-7 35+': 'fut7'
   };
-  // vídeos que ainda não têm slide de premiados: entram logo depois do Fut-7
+  // vídeos que ainda não têm slide de premiados: entram logo depois do Fut-7 35+
   const EXTRAS_DEPOIS_DO_FUT7 = [
-    ['fut7-feminino', 'Copa do Mundo Fut-7 Feminino'],
     ['fut7-master', 'Copa do Mundo Fut-7 Master'],
     ['fut7-interempresas', 'Interempresas Fut-7']
   ];
@@ -84,11 +86,11 @@
     if (s.type === 'race' && /corrida/i.test(s.sport)) {
       const tit = (r, f) => r[2] === 1 ? (f ? 'Campeã' : 'Campeão') : r[2] === 2 ? (f ? 'Vice-campeã' : 'Vice-campeão') : '3º lugar';
       s.cols.forEach(c => out.push(Object.assign({}, s, { stage: c.title, cols: [
-        { title: 'Masculino', rows: c.rows.filter(r => r[1] === 'Masculino').map(r => [r[0], tit(r, false), r[2]]) },
-        { title: 'Feminino', rows: c.rows.filter(r => r[1] === 'Feminino').map(r => [r[0], tit(r, true), r[2]]) }
+        { title: 'Feminino', rows: c.rows.filter(r => r[1] === 'Feminino').map(r => [r[0], tit(r, true), r[2]]) },
+        { title: 'Masculino', rows: c.rows.filter(r => r[1] === 'Masculino').map(r => [r[0], tit(r, false), r[2]]) }
       ] })));
     } else out.push(s);
-    if (s.type === 'team' && s.sport === 'Fut-7')
+    if (s.type === 'team' && s.sport === 'Fut-7 35+')
       EXTRAS_DEPOIS_DO_FUT7.forEach(([f, t]) => out.push({ type: 'vfile', src: V(f), poster: P(f), title: t }));
   });
   window.DECK = out;

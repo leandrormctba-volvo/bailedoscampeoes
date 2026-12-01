@@ -122,27 +122,27 @@ window.DECK = [
   { type: 'race', group: 'Individuais', sport: 'Tênis de Campo', stage: '2026',
     img: F('tenis'),
     cols: [
-      { title: 'Masculino', rows: [
-        ['José Carlos Oliveira Junior', 'Campeão', 1],
-        ['Marco Paiano', 'Vice-campeão', 2],
-        ['Juliano Rocha', '3º lugar', 3] ] },
       { title: 'Feminino', rows: [
         ['Cibele Gabardo', 'Campeã', 1],
         ['Rafaela Novaski Morges', 'Vice-campeã', 2],
-        ['Sara Veiga', '3º lugar', 3] ] }
+        ['Sara Veiga', '3º lugar', 3] ] },
+      { title: 'Masculino', rows: [
+        ['José Carlos Oliveira Junior', 'Campeão', 1],
+        ['Marco Paiano', 'Vice-campeão', 2],
+        ['Juliano Rocha', '3º lugar', 3] ] }
     ] },
 
   { type: 'race', group: 'Individuais', sport: 'Tênis de Mesa', stage: '2026',
     img: 'img/tenis-de-mesa.svg',
     cols: [
-      { title: 'Masculino', rows: [
-        ['Marcelo Silva', 'Campeão', 1],
-        ['Bruno Firakoski', 'Vice-campeão', 2],
-        ['Fabio Augusto Ribeiro', '3º lugar', 3] ] },
       { title: 'Feminino', rows: [
         ['Manoela Arantes', 'Campeã', 1],
         ['Cibele Gabardo', 'Vice-campeã', 2],
-        ['Sara Veiga', '3º lugar', 3] ] }
+        ['Sara Veiga', '3º lugar', 3] ] },
+      { title: 'Masculino', rows: [
+        ['Marcelo Silva', 'Campeão', 1],
+        ['Bruno Firakoski', 'Vice-campeão', 2],
+        ['Fabio Augusto Ribeiro', '3º lugar', 3] ] }
     ] },
 
   // Poker: dois rankings (1º e 2º semestre), do 1º ao 3º lugar
@@ -165,13 +165,18 @@ window.DECK = [
       { name: 'Reinaldo Stocki\nDanniel Braga', detail: 'Categoria Prata', place: 1 },
       { name: 'Bruna Dias Costa\nCleverton Skrypietz', detail: 'Dupla Mista', place: 1 } ] },
 
-  { type: 'champs', group: 'Duplas', sport: 'Vôlei de Areia', photo: F('areia'),
-    people: [{ name: 'Lucas Santos\nAlexandro Vargas', detail: 'Dupla campeã', place: 1 }] },
+  // Vôlei de Areia: feminino e masculino (feminino primeiro)
+  { type: 'race', group: 'Duplas', sport: 'Vôlei de Areia', stage: '2026',
+    img: F('areia'),
+    cols: [
+      { title: 'Feminino', rows: [['Marcela Imoski\nGisele', 'Dupla campeã', 1]] },
+      { title: 'Masculino', rows: [['Lucas Santos\nAlexsandro Vargas', 'Dupla campeã', 1]] }
+    ] },
 
   { type: 'champs', group: 'Duplas', sport: 'Truco', photo: F('truco'),
     people: [
-      { name: 'Altevir e Rogério', detail: 'Dupla campeã', place: 1 },
-      { name: 'Alex', detail: 'Vice-campeão', place: 2 },
+      { name: 'Altevir Ferraz\nRogério Kramar', detail: 'Dupla campeã', place: 1 },
+      { name: 'Alex Ribeiro', detail: 'Vice-campeão', place: 2 },
       { name: 'Dilton e Donizete', detail: '3º lugar', place: 3 } ] },
 
   { type: 'champs', group: 'Individuais', sport: 'Xadrez', photo: F('xadrez'),
@@ -183,18 +188,35 @@ window.DECK = [
   { type: 'divider',
     title: 'Modalidades',
     sub: 'Coletivas',
-    list: ['Basquete 3x3', 'Futsal Feminino', 'Futsal Masculino', 'Fut-7', 'Vôlei Feminino', 'Vôlei Masculino'],
+    list: ['Basquete 3x3', 'Fut-7 Feminino', 'Fut-7 Livre', 'Fut-7 35+', 'Vôlei de Quadra Masculino'],
     img: 'img/abertura-coletivas.jpg' },
 
-  { type: 'team', sport: 'Basquete 3x3', team: 'Coroinhas', img: F('basquete'),
-    members: ['Luiz Henrique Gomes de Brito', 'Luiz Henrique Moreira Fonseca', 'Jefferson Oliveira',
-      'Manoela Arantes', 'Rosana Gagliassi', 'Ana Paula Paludo'] },
-  { type: 'team', sport: 'Futsal Feminino', team: 'Campeãs', img: F('futfem'),
-    members: ['Aline Dutra', 'Jaqueline Moreira', 'Nathali Veiga', 'Sara Veiga', 'Taiana Santos'] },
-  { type: 'team', sport: 'Futsal Masculino', team: 'Powertrain', img: F('futmasc') },
-  { type: 'team', sport: 'Fut-7', team: 'Alemanha', img: F('copa') },
-  { type: 'team', sport: 'Vôlei Feminino', team: 'Haiti', img: F('volei') },
-  { type: 'team', sport: 'Vôlei Masculino', team: 'Brasil', img: F('volmasc'),
+  // Basquete 3x3: trios campeões (sem nome de equipe), feminino primeiro
+  { type: 'race', group: 'Coletivas', sport: 'Basquete 3x3', stage: '2026',
+    img: F('basquete'),
+    cols: [
+      { title: 'Feminino', rows: [
+        ['Manoela Arantes', 'Trio campeã', 1],
+        ['Rosângela Gagliassi', 'Trio campeã', 1],
+        ['Ana Paula Paludo', 'Trio campeã', 1] ] },
+      { title: 'Masculino', rows: [
+        ['Luiz Henrique Gomes de Brito', 'Trio campeão', 1],
+        ['Luiz Henrique Moreira Fonseca', 'Trio campeão', 1],
+        ['Jefferson Oliveira', 'Trio campeão', 1] ] }
+    ] },
+  { type: 'team', sport: 'Fut-7 Feminino', team: 'Noruega', img: F('futfem'),
+    members: ['Aline Bassani', 'Ana Harumi de Paula', 'Bruna Dias', 'Carolina Napoli', 'Daniel Fagundes (goleiro)',
+      'Esther Santos', 'Evellyn Camargo', 'Ketilin de Paula', 'Nathalie Veiga', 'Margely dos Santos',
+      'Rosana Gagliassi', 'Sara Veiga', 'Tayana dos Santos'] },
+  { type: 'team', sport: 'Fut-7 Livre', team: 'São Marino', img: F('futmasc'),
+    members: ['André Teixeira', 'Andrei da Silva', 'Diogo dos Santos', 'Eric Ferreira', 'Fernando de Oliveira',
+      'João Paulo Machado', 'Joari Lourenço', 'Junerson dos Santos', 'Cauê Ribeiro', 'Kawã Soares',
+      'Lincoln Perpétuo', 'Lucas Góes', 'Newton Ribeiro Júnior', 'Reginaldo Augusto', 'Guilherme Sostak'] },
+  { type: 'team', sport: 'Fut-7 35+', team: 'Alemanha', img: F('copa'),
+    members: ['Alexandre dos Santos', 'André Goinski', 'André Teixeira', 'André Silva', 'Clemilson Assis',
+      'Diogo Santos', 'Guilherme Sostak', 'José Freitas', 'Joari Lourenço', 'Junerson dos Santos',
+      'Lincoln Perpétuo', 'Marcos Melo', 'Maurício Diniz', 'Reginaldo Augusto', 'Thiago Cruz'] },
+  { type: 'team', sport: 'Vôlei de Quadra Masculino', team: 'Brasil', img: F('volmasc'),
     members: ['Alexsandro Vargas', 'Lucas Afonso', 'Bruno Bastos', 'Eber', 'Jadson', 'Johanson',
       'Kauan', 'Luizão', 'Mateus', 'Muryllo', 'Pedro'] },
 

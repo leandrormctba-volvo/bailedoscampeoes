@@ -55,7 +55,6 @@
       </div>`).join('')}</div>`;
   const SBOX = s => `
     <div class="sbox zoomIn" ${d(1)}><div class="sbox-face">
-      <div class="sbox-ic">${icon(sportIcon(s.sport))}</div>
       <div class="sbox-t${s.sport.length > 14 ? ' long' : ''}">${esc(s.sport)}</div>
       ${s.stage && !/^\d{4}$/.test(s.stage) ? `<div class="sbox-s">${esc(s.stage)}</div>` : ''}
       <div class="sbox-k">Campeões 2026</div>
@@ -126,7 +125,7 @@
           ? `<span class="ic sport">${icon(it[0].slice(3))}</span>`
           : it[0] && it[0].startsWith('img/') ? `<img class="thumb" src="${it[0]}" alt="">`
           : it[0] === '?' ? '<span class="thumb ph">?</span>' : ''}
-          <span><span class="t">${esc(it[1])}</span>${it[2] ? `<br><span class="n">${esc(it[2])}</span>` : ''}</span></div>`).join('');
+          <span><span class="t">${esc(it[1])}</span>${it[3] ? `<span class="d">${esc(it[3])}</span>` : ''}${it[2] ? `<br><span class="n">${esc(it[2])}</span>` : ''}</span></div>`).join('');
       const head = `${K(s.kicker)}<div class="h2 rv" ${d(1)}>${esc(s.title)}</div>`;
       if (s.variant === 'sports') return `
         <div class="listhead">${`<div>${head}</div>`}${s.cta ? `<button class="cta rv" ${d(4)} data-next><i>▶</i>${esc(s.cta)}</button>` : ''}</div>
@@ -146,7 +145,7 @@
         <div class="g-star zoomIn"><div class="g-glow"></div><div class="g-flare"></div>${STAR}</div>
         <div class="g-word rv" ${d(2)}>Melhores</div>
         <div class="g-word rv" ${d(3)}>do ano</div>
-        <div class="g-rule rv" ${d(5)}><i></i><b></b><span>AV 2026</span><b></b><i></i></div>
+        <div class="g-rule rv" ${d(5)}><i></i><b></b><span>2026</span><b></b><i></i></div>
       </div>`,
 
     // slide de ligação (ex.: entre "Nosso time" e a premiação): texto centralizado com a estrela
@@ -363,7 +362,8 @@
     s.querySelectorAll('.rv,.zoomIn,.frame,.bgimg').forEach(el => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; });
     s.querySelectorAll('[data-count]').forEach(el => STILL ? (el.textContent = (el.dataset.pre || '') + (+el.dataset.count).toLocaleString('pt-BR')) : countUp(el));
     const type = s.dataset.type;
-    if (!STILL && (type === 'champs' || type === 'team' || type === 'final' || type === 'race')) setTimeout(confetti, 500);
+    // confete: na Opção 2 só no slide final (nos premiados foi retirado, para ficar mais limpo)
+    if (!STILL && (type === 'final' || (!window.O2_SPORTBOX && (type === 'champs' || type === 'team' || type === 'race')))) setTimeout(confetti, 500);
     if (type === 'video') playCurrent(); else stopVideos();
     if (!STILL) playFile(s);
     prog.style.width = ((cur + 1) / slides.length * 100) + '%';
@@ -512,7 +512,8 @@
 
   // esconde os controles quando o mouse fica parado
   const hud = document.getElementById('hud'); let hT;
-  function wake() { hud.classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(hT); hT = setTimeout(() => { hud.classList.add('hide'); document.body.style.cursor = 'none'; }, 2500); }
+  // controles (e o botão de pausar do vídeo) só aparecem quando o mouse se mexe ou a tela é tocada
+  function wake() { hud.classList.remove('hide'); document.documentElement.classList.remove('idle'); document.body.style.cursor = ''; clearTimeout(hT); hT = setTimeout(() => { hud.classList.add('hide'); document.documentElement.classList.add('idle'); document.body.style.cursor = 'none'; }, 2500); }
   addEventListener('mousemove', wake); addEventListener('touchstart', wake, { passive: true }); wake(); // no celular: aparece ao tocar
 
   window.__go = n => go(n - 1);
