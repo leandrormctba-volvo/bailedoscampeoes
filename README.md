@@ -21,3 +21,8 @@ Abra o `index.html` no Chrome ou Edge (ou pelo link do GitHub Pages).
 ## Imagens
 As fotos das modalidades e eventos (pasta `img/fav`) foram publicadas no site Família AV (familia-av.com). Nos slides de campeões são fotos ilustrativas da modalidade.
 
+
+## Vinheta da capa
+- Vídeo pronto (10 s, Full HD, com som): `vinheta/vinheta-melhores-do-ano-2026.mp4`
+- Ver a animação no navegador: `vinheta/index.html` (clique para recomeçar)
+- Gerar o vídeo de novo depois de mudar a animação: `python vinheta/gravar.py` e depois `python vinheta/som.py`

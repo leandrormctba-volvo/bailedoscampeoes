@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinheta — Melhores do Ano AV 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+<style>
+/* Fonte Volvo Novum (instalada nas máquinas Volvo); fora delas entra a Inter */
+@font-face { font-family: 'AV Texto'; font-weight: 551 1000; src: local('Volvo Novum 3.1 Bold'), local('VolvoNovum3-Bold'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #000; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #000; }
+.layer { position: absolute; inset: 0; }
+
+/* fundo da capa (igual à Opção 2) */
+#bgfx { background:
+    radial-gradient(38% 50% at 50% 42%, rgba(242,182,50,.18), transparent 70%),
+    radial-gradient(60% 70% at 50% 45%, rgba(26,100,116,.85), transparent 75%),
+    linear-gradient(160deg, #0e4351 0%, #08303b 45%, #031419 100%); }
+#vig { background: radial-gradient(ellipse at center, transparent 50%, rgba(1,8,11,.6)); }
+#lines line { stroke: rgba(255,226,160,.5); stroke-width: 2.2; fill: none; }
+#flash { background: radial-gradient(circle at 50% 31%, rgba(255,246,214,.9), rgba(255,214,120,.25) 30%, transparent 60%); opacity: 0; mix-blend-mode: screen; }
+
+/* logo Associação Volvo, no alto */
+#logo { position: absolute; left: 0; right: 0; top: 78px; display: flex; justify-content: center; }
+#logo img { height: 56px; filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
+
+/* emblema */
+.gala { position: absolute; left: 0; right: 0; top: 215px; display: flex; flex-direction: column; align-items: center; }
+.g-star { position: relative; width: 260px; height: 230px; display: grid; place-items: center; }
+.g-star .star-svg { position: relative; width: 210px; height: 210px; filter: drop-shadow(0 0 26px rgba(255,214,110,.85)) drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+.g-glow { position: absolute; inset: -170px; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,140,.55), rgba(242,182,50,.14) 35%, transparent 62%); }
+.g-flare { position: absolute; left: 50%; top: 50%; width: 780px; height: 8px; margin: -4px 0 0 -390px; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(ellipse, rgba(255,250,225,.95), rgba(255,214,120,.35) 35%, transparent 70%); }
+.g-ring { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px; border-radius: 50%; border: 3px solid rgba(255,230,160,.9); opacity: 0; box-shadow: 0 0 30px rgba(255,214,110,.6), inset 0 0 30px rgba(255,214,110,.4); }
+.g-wordbox { position: relative; }
+.g-word { font-family: 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 900; text-transform: uppercase; text-align: center; white-space: nowrap;
+  font-size: 180px; line-height: .92; letter-spacing: -.01em;
+  background: linear-gradient(180deg, #fff6d6 0%, #f6d27a 30%, #f2b632 50%, #a8680f 58%, #e9b94f 78%, #fff1c1 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 0 rgba(60,34,4,.55)) drop-shadow(0 18px 40px rgba(0,0,0,.55)); }
+/* brilho que passa por cima das letras */
+.g-word.shine { position: absolute; inset: 0; filter: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
+.g-rule { display: flex; align-items: center; gap: 26px; margin-top: 32px; }
+.g-rule i { display: block; width: 300px; height: 3px; background: linear-gradient(90deg, transparent, #f2b632); }
+.g-rule i.r { background: linear-gradient(90deg, #f2b632, transparent); }
+.g-rule b { width: 14px; height: 14px; background: #f2b632; transform: rotate(45deg); }
+.g-rule span { font-family: 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 900; font-size: 64px; letter-spacing: .08em; color: #fff; display: flex; }
+.g-rule span em { font-style: normal; display: inline-block; }
+#fade { background: #000; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="bgfx"></div>
+  <svg class="layer" id="lines" viewBox="0 0 1920 1080"></svg>
+  <div class="layer" id="vig"></div>
+  <canvas class="layer" id="fx" width="1920" height="1080"></canvas>
+  <div id="logo"><img src="../img/logo-associacao-volvo.png" alt="Associação Volvo"></div>
+  <div class="gala">
+    <div class="g-star" id="star"><div class="g-glow"></div><div class="g-ring" id="ring"></div><div class="g-flare"></div></div>
+    <div class="g-wordbox" id="w1"><div class="g-word">Melhores</div><div class="g-word shine">Melhores</div></div>
+    <div class="g-wordbox" id="w2"><div class="g-word">do ano</div><div class="g-word shine">do ano</div></div>
+    <div class="g-rule" id="rule"><i class="l"></i><b></b><span><em>2</em><em>0</em><em>2</em><em>6</em></span><b></b><i class="r"></i></div>
+  </div>
+  <div class="layer" id="flash"></div>
+  <div class="layer" id="fade"></div>
+</div>
+
+<script>
+/* =========================================================
+   VINHETA DA CAPA — tudo é desenhado a partir do tempo t (segundos),
+   então dá para tocar no navegador ou gravar quadro a quadro (?gravar).
+   ========================================================= */
+const DUR = 10;
+
+// estrela facetada (mesma da apresentação)
+const STAR = (() => {
+  const C = 300, R = 280, r = 112, L = [-0.55, -0.83];
+  const P = (a, rad) => [C + rad * Math.cos(a * Math.PI / 180), C + rad * Math.sin(a * Math.PI / 180)];
+  const lo = [96, 56, 6], hi = [255, 246, 205];
+  const col = t => `rgb(${lo.map((v, i) => Math.round(v + (hi[i] - v) * t)).join(',')})`;
+  let facets = '', outline = [];
+  for (let k = 0; k < 5; k++) {
+    const a = -90 + 72 * k, O = P(a, R), Ia = P(a - 36, r), Ib = P(a + 36, r);
+    outline.push(Ia, O);
+    for (const I of [Ia, Ib]) {
+      let nx = -(O[1] - I[1]), ny = O[0] - I[0];
+      const mx = (O[0] + I[0]) / 2 - C, my = (O[1] + I[1]) / 2 - C;
+      if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
+      const n = Math.hypot(nx, ny), t = Math.max(0, Math.min(1, .5 + .55 * ((nx / n) * L[0] + (ny / n) * L[1])));
+      facets += `<path d="M${C} ${C}L${I.map(v => v.toFixed(1))}L${O.map(v => v.toFixed(1))}Z" fill="${col(t)}"/>`;
+    }
+  }
+  const pts = outline.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L');
+  return `<svg class="star-svg" id="starSvg" viewBox="0 0 600 600">
+    <defs>
+      <radialGradient id="sg" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="shineg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="starclip"><path d="M${pts}Z"/></clipPath>
+    </defs>
+    <g>${facets}</g>
+    <path d="M${pts}Z" fill="url(#sg)"/>
+    <g clip-path="url(#starclip)"><rect id="starShine" x="-200" y="-40" width="120" height="700" fill="url(#shineg)" transform="skewX(-18)"/></g>
+    <path d="M${pts}Z" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-linejoin="round" opacity=".85"/>
+  </svg>`;
+})();
+document.getElementById('star').insertAdjacentHTML('beforeend', STAR);
+
+// linhas douradas diagonais
+const LINES = [[-60, 500, 1180, 1160], [-60, 770, 720, 1160], [1980, 450, 760, 1160], [1980, 760, 1240, 1160], [1080, -60, 1980, 420], [840, -60, -60, 430]];
+const svgL = document.getElementById('lines');
+svgL.innerHTML = LINES.map(l => `<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('');
+const lineEls = [...svgL.children].map(el => { const n = el.getTotalLength(); el.style.strokeDasharray = n; return [el, n]; });
+
+// sorteio com semente fixa (o vídeo sai sempre igual)
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const W = 1920, H = 1080;
+const glit = Array.from({ length: 380 }, () => {
+  const big = rnd() < .12;
+  return { x: rnd() * W, y: rnd() * (H + 120), r: big ? 3 + rnd() * 5 : .6 + Math.pow(rnd(), 2.2) * 2.6, big,
+    vy: ((big ? .25 : .35) + rnd() * (big ? .5 : 1.25)) * 60, sw: .4 + rnd() * 1.2, sf: .3 + rnd() * 1.2, ph: rnd() * 6.28,
+    tw: 1.5 + rnd() * 4, hue: 38 + rnd() * 12, lit: 58 + rnd() * 25 };
+});
+const SC = [960, 215 + 115]; // centro da estrela
+const TB = 2.2;               // momento em que a estrela "chega"
+const burst = Array.from({ length: 140 }, () => {
+  const a = rnd() * 6.283, v = 250 + Math.pow(rnd(), .6) * 900;
+  return { vx: Math.cos(a) * v, vy: Math.sin(a) * v * .75, r: .8 + rnd() * 2.6, life: .9 + rnd() * 1.4, hue: 38 + rnd() * 14, lit: 60 + rnd() * 30 };
+});
+
+// ajudantes de animação
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo3 = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eback = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+const cx = $('fx').getContext('2d');
+const q = s => document.querySelector(s);
+const els = { bg: $('bgfx'), vig: $('vig'), logo: $('logo'), star: $('star'), svg: $('starSvg'), glow: q('.g-glow'), flare: q('.g-flare'), ring: $('ring'),
+  shine: $('starShine'), w1: $('w1'), w2: $('w2'), rule: $('rule'), li: q('.g-rule i.l'), ri: q('.g-rule i.r'), bs: [...document.querySelectorAll('.g-rule b')],
+  digits: [...document.querySelectorAll('.g-rule em')], flash: $('flash'), fade: $('fade'), shines: [...document.querySelectorAll('.g-word.shine')] };
+
+function word(el, t, t0) {
+  const p = seg(t, t0, t0 + 1.1), e = eo3(p);
+  const main = el.children[0];
+  el.style.opacity = cl(p * 2.2);
+  el.style.transform = `translateY(${(1 - e) * 40}px) scale(${1.18 - .18 * e})`;
+  main.style.letterSpacing = `${(.22 * (1 - e) - .01).toFixed(4)}em`;
+  el.children[1].style.letterSpacing = main.style.letterSpacing;
+  el.style.filter = `blur(${((1 - e) * 14).toFixed(2)}px)`;
+}
+
+function render(t) {
+  // abertura: sai do preto
+  els.fade.style.opacity = 1 - eio(seg(t, 0, 1.1));
+  els.bg.style.transform = `scale(${1.12 - .12 * eo3(seg(t, 0, 4))})`;
+
+  // linhas se desenhando
+  lineEls.forEach(([el, n], i) => { const p = eio(seg(t, .3 + i * .14, 1.9 + i * .14)); el.style.strokeDashoffset = n * (1 - p); });
+
+  // estrela: entra girando e cresce, depois flutua
+  const ps = seg(t, .9, TB), es = eback(ps);
+  const fl = Math.sin(((t - TB) / 5) * 6.283); // flutuação igual à da apresentação
+  const after = cl((t - TB) / .8);
+  els.star.style.opacity = cl(ps * 4);
+  els.svg.style.transform = `translateY(${(-9 + -9 * fl) * after}px) rotate(${(-540 * (1 - eo3(ps)) + 3 * fl * after).toFixed(2)}deg) scale(${(es * 1).toFixed(4)})`;
+  const hit = Math.exp(-Math.max(0, t - TB) * 2.2) * (t >= TB ? 1 : 0);
+  els.glow.style.opacity = cl(seg(t, 1.2, TB) * .9 + hit * .6, 0, 1.4);
+  els.glow.style.transform = `scale(${.6 + .4 * eo3(seg(t, 1.2, TB)) + hit * .35})`;
+  els.flare.style.opacity = cl(seg(t, 1.6, TB)) * (1 + hit * .5);
+  els.flare.style.transform = `scaleX(${(eo3(seg(t, 1.6, TB + .3)) * (1 + hit * .9)).toFixed(3)}) scaleY(${1 + hit * 1.5})`;
+  const pr = seg(t, TB, TB + 1.2);
+  els.ring.style.opacity = t >= TB ? (1 - pr) * .9 : 0;
+  els.ring.style.transform = `scale(${.6 + eo3(pr) * 6})`;
+  els.ring.style.borderWidth = `${3 * (1 - pr) + .5}px`;
+  els.flash.style.opacity = hit * .85;
+  // reflexo passando na estrela (logo depois de chegar e de novo no fim)
+  const sh = t < 6 ? seg(t, TB + .1, TB + 1.1) : seg(t, 7.6, 8.6);
+  els.shine.setAttribute('x', -200 + eio(sh) * 1000);
+
+  // MELHORES / DO ANO
+  word(els.w1, t, 2.55);
+  word(els.w2, t, 3.05);
+  // brilho atravessando as palavras
+  els.shines.forEach((s, i) => { const p = eio(seg(t, 5.2 + i * .18, 6.6 + i * .18)); s.style.backgroundPosition = `${(100 - 100 * p).toFixed(2)}% 0`; s.style.opacity = p > 0 && p < 1 ? 1 : 0; });
+
+  // linha + 2026
+  const pl = eo3(seg(t, 3.7, 4.7));
+  els.rule.style.opacity = cl(seg(t, 3.7, 3.9));
+  els.li.style.transform = `scaleX(${pl})`; els.li.style.transformOrigin = '100% 50%';
+  els.ri.style.transform = `scaleX(${pl})`; els.ri.style.transformOrigin = '0 50%';
+  els.bs.forEach(b => { const p = eback(seg(t, 3.75, 4.35)); b.style.transform = `rotate(${45 + 180 * (1 - p)}deg) scale(${p})`; });
+  els.digits.forEach((d, i) => { const p = eo3(seg(t, 3.95 + i * .12, 4.65 + i * .12)); d.style.opacity = p; d.style.transform = `translateY(${(1 - p) * 34}px)`; d.style.filter = `blur(${(1 - p) * 8}px)`; });
+
+  // logo da Associação
+  const pg = eo3(seg(t, 4.6, 5.6));
+  els.logo.style.opacity = pg * .95; els.logo.style.transform = `translateY(${(1 - pg) * -24}px)`;
+
+  // brilhos (caindo + explosão quando a estrela chega)
+  cx.clearRect(0, 0, W, H);
+  cx.globalCompositeOperation = 'lighter';
+  const ga = eio(seg(t, .4, 2.4));
+  for (const p of glit) {
+    const y = ((p.y + p.vy * t) % (H + 120)) - 60;
+    const x = p.x + Math.sin(t * p.sf + p.ph) * p.sw * 12;
+    const tw = .45 + .55 * Math.max(0, Math.sin(t * p.tw + p.ph));
+    const a = (p.big ? .28 : .9) * tw * ga;
+    if (a <= 0) continue;
+    if (p.big) {
+      const g = cx.createRadialGradient(x, y, 0, x, y, p.r * 3);
+      g.addColorStop(0, `hsla(${p.hue},95%,${p.lit}%,${a})`); g.addColorStop(1, `hsla(${p.hue},95%,${p.lit}%,0)`);
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, p.r * 3, 0, 6.283); cx.fill();
+    } else {
+      cx.fillStyle = `hsla(${p.hue},100%,${p.lit}%,${a})`;
+      cx.beginPath(); cx.arc(x, y, p.r, 0, 6.283); cx.fill();
+      if (p.r > 1.9 && tw > .85) {
+        const L = p.r * 5 * tw; cx.strokeStyle = `hsla(${p.hue},100%,85%,${a * .7})`; cx.lineWidth = .8;
+        cx.beginPath(); cx.moveTo(x - L, y); cx.lineTo(x + L, y); cx.moveTo(x, y - L); cx.lineTo(x, y + L); cx.stroke();
+      }
+    }
+  }
+  const tb = t - TB;
+  if (tb > 0) for (const b of burst) {
+    if (tb > b.life) continue;
+    const k = 1 - Math.exp(-tb * 3.2); // desacelera
+    const x = SC[0] + b.vx * k / 3.2, y = SC[1] + b.vy * k / 3.2 + 60 * tb * tb;
+    const a = Math.pow(1 - tb / b.life, 1.5);
+    cx.fillStyle = `hsla(${b.hue},100%,${b.lit}%,${a})`;
+    cx.beginPath(); cx.arc(x, y, b.r * (1 + .5 * (1 - a)), 0, 6.283); cx.fill();
+    if (b.r > 2.2) { const L = b.r * 4 * a; cx.strokeStyle = `hsla(${b.hue},100%,88%,${a * .8})`; cx.lineWidth = 1;
+      cx.beginPath(); cx.moveTo(x - L, y); cx.lineTo(x + L, y); cx.moveTo(x, y - L); cx.lineTo(x, y + L); cx.stroke(); }
+  }
+  cx.globalCompositeOperation = 'source-over';
+}
+
+// encaixa o palco 1920x1080 na janela
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $('stage').style.transform = `scale(${s}) translate(-50%, -50%)`;
+}
+addEventListener('resize', fit); fit();
+window.render = render; window.DUR = DUR;
+
+// no navegador: toca em loop (clique para recomeçar). Com ?gravar, quem controla o tempo é o script de gravação.
+if (!/gravar/.test(location.search)) {
+  let t0 = null;
+  addEventListener('click', () => { t0 = null; });
+  (function loop(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR)); if (t > DUR + 1.5) t0 = null; requestAnimationFrame(loop); })(performance.now());
+} else render(0);
+</script>
+</body>
+</html>
