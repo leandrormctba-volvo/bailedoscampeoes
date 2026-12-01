@@ -131,7 +131,8 @@
       if (s.variant === 'sports') return `
         <div class="listhead">${`<div>${head}</div>`}${s.cta ? `<button class="cta rv" ${d(4)} data-next><i>▶</i>${esc(s.cta)}</button>` : ''}</div>
         <div class="items sportsgrid${s.items.length > 10 ? ' g3' : ''}">${items}</div>`;
-      return `${head}<div class="items ${s.variant === 'grid' ? 'g3' : s.variant === 'dense' ? 'g3 dense' + (s.items.length === 10 ? ' c5' : '') : s.variant === 'photos' ? 'g3 photos' : ''}">${items}</div>`;
+      return `${head}<div class="items ${s.variant === 'grid' ? 'g3' : s.variant === 'dense' ? 'g3 dense n' + s.items.length + (s.items.length === 10 ? ' c5' : '') : s.variant === 'photos' ? 'g3 photos' : ''}">${items}</div>`
+        + (s.credit ? `<div class="lcredit">${esc(s.credit)}</div>` : '');
     },
 
     video: s => `
@@ -146,6 +147,15 @@
         <div class="g-word rv" ${d(2)}>Melhores</div>
         <div class="g-word rv" ${d(3)}>do ano</div>
         <div class="g-rule rv" ${d(5)}><i></i><b></b><span>AV 2026</span><b></b><i></i></div>
+      </div>`,
+
+    // slide de ligação (ex.: entre "Nosso time" e a premiação): texto centralizado com a estrela
+    bridge: s => `
+      <div class="bridge">
+        <div class="b-star zoomIn" ${d(0)}><div class="g-glow"></div>${STAR}</div>
+        ${s.kicker ? `<div class="b-k rv" ${d(2)}>${esc(s.kicker)}</div>` : ''}
+        <div class="b-t rv" ${d(3)}>${esc(s.title)}</div>
+        ${s.sub ? `<div class="b-s rv" ${d(5)}>${esc(s.sub)}</div>` : ''}
       </div>`,
 
     // imagem ocupando a tela toda

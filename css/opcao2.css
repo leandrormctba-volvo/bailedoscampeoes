@@ -285,3 +285,28 @@ html:not(.portrait) .sbox-k { font-size: 20px; }
 .vpause.paused { background: rgba(4,24,31,.9); }
 .portrait .vpause { right: 50%; transform: translateX(50%); bottom: 160px; font-size: 34px; }
 .still .vpause { display: none; }
+
+/* ============ SLIDE DE LIGAÇÃO ("O momento mais esperado") ============ */
+.slide.t-bridge { display: flex; align-items: center; justify-content: center; }
+.bridge { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.b-star { position: relative; width: 220px; height: 210px; display: grid; place-items: center; }
+.b-star .star-svg { position: relative; width: 200px; height: 200px; filter: drop-shadow(0 0 24px rgba(255,214,110,.85)); animation: starfloat 5s ease-in-out infinite; }
+.b-k { margin-top: 26px; font-weight: 800; font-size: 40px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.b-t { margin-top: 14px; font-family: var(--title); text-transform: uppercase; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.b-s { margin-top: 30px; padding: 14px 40px; font-family: var(--title); text-transform: uppercase; font-size: 76px; line-height: 1; color: #0b0d12; background: var(--gold); transform: skewX(-10deg); border-radius: 6px; }
+.portrait .b-t { font-size: 120px; }
+.portrait .b-s { font-size: 60px; }
+#stage:has(.slide.active.t-bridge) .o2-stripes { opacity: .8; }
+/* crédito das fotos ilustrativas (O que vem por aí) */
+.lcredit { position: absolute; left: 120px; right: 120px; bottom: 70px; font-size: 15px; color: rgba(255,255,255,.45); text-align: center; }
+.portrait .lcredit { left: 64px; right: 64px; bottom: 120px; font-size: 18px; }
+
+/* listas curtas (Atividades em destaque = 6, Novidades = 4): cartões grandes ocupando a tela */
+.items.dense.n6, .items.dense.n4 { gap: 30px 34px; margin-top: 60px; }
+.items.dense.n6 { grid-template-columns: repeat(3, 1fr); }
+.items.dense.n4 { grid-template-columns: repeat(2, 1fr); }
+.items.dense.n6 .item, .items.dense.n4 .item { min-height: 230px; padding: 30px 36px 30px 46px; display: flex; align-items: center; }
+.items.dense.n6 .item .t, .items.dense.n4 .item .t { font-size: 42px; line-height: 1.15; }
+.items.dense.n6 .item .n, .items.dense.n4 .item .n { font-size: 26px; margin-top: 14px; padding: 6px 18px; }
+.portrait .items.dense.n6, .portrait .items.dense.n4 { grid-template-columns: 1fr; gap: 22px; }
+.portrait .items.dense.n6 .item, .portrait .items.dense.n4 .item { min-height: 0; }
