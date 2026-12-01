@@ -274,3 +274,14 @@ html:not(.portrait) .sbox-k { font-size: 20px; }
 .race.sbl .racecols.many .runner span span { font-size: 19px; margin-top: 3px; }
 .race.sbl .racecols.many .runner .md { width: 54px; height: 54px; font-size: 21px; }
 .portrait .race.sbl .racecols.many .runner b { font-size: 25px; }
+
+/* botão pausar/continuar nos vídeos */
+.vpause { position: absolute; right: 50px; bottom: 100px; z-index: 4; cursor: pointer;
+  display: flex; align-items: center; gap: 14px; padding: 14px 30px 14px 16px; border-radius: 50px;
+  background: rgba(4,24,31,.72); border: 2px solid var(--gold); color: #fff; font: 800 28px 'Montserrat', Arial, sans-serif;
+  letter-spacing: .04em; opacity: .55; transition: opacity .3s, background .3s; }
+.vpause:hover, .vpause.paused { opacity: 1; }
+.vpause i { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #0b0d12; font-style: normal; font-size: 22px; }
+.vpause.paused { background: rgba(4,24,31,.9); }
+.portrait .vpause { right: 50%; transform: translateX(50%); bottom: 160px; font-size: 34px; }
+.still .vpause { display: none; }

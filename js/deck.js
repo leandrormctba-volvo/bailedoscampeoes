@@ -153,7 +153,8 @@
 
     // vídeo (arquivo) ocupando a tela toda; toca sozinho ao entrar no slide
     vfile: s => `<video class="vfull" ${LITE ? 'data-src' : 'src'}="${s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline title="${esc(s.title || '')}"></video>
-      <div class="vlabel"><i>▶</i>Vídeo · ${esc(s.title || '')}</div>`,
+      <div class="vlabel"><i>▶</i>Vídeo · ${esc(s.title || '')}</div>
+      <button class="vpause" data-vpause type="button" title="Pausar / continuar o vídeo (tecla K)"><i>❚❚</i><span>Pausar</span></button>`,
 
     photo: s => `
       <div class="photoslide top">
@@ -466,9 +467,26 @@
   const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   document.getElementById('bFull').onclick = full;
   // clique no botão "próximo" de um slide, ou em qualquer lugar de um vídeo em tela cheia → próximo slide
-  host.addEventListener('click', e => { if (e.target.closest('[data-next]') || e.target.closest('.t-vfile')) next(); });
+  // botão pausar/continuar do vídeo (não passa de slide)
+  function togglePause() {
+    const v = slides[cur].querySelector('video.vfull'); if (!v) return;
+    if (v.paused || v.ended) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  }
+  const syncPause = e => {
+    const v = e.target; if (!v.matches || !v.matches('video.vfull')) return;
+    const b = v.parentElement.querySelector('.vpause'); if (!b) return;
+    const parado = v.paused || v.ended;
+    b.classList.toggle('paused', parado);
+    b.innerHTML = parado ? '<i>▶</i><span>Continuar</span>' : '<i>❚❚</i><span>Pausar</span>';
+  };
+  ['play', 'pause', 'ended'].forEach(ev => host.addEventListener(ev, syncPause, true));
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-vpause]')) { e.stopPropagation(); togglePause(); return; }
+    if (e.target.closest('[data-next]') || e.target.closest('.t-vfile')) next();
+  });
 
   addEventListener('keydown', e => {
+    if (e.key === 'k' || e.key === 'K') { togglePause(); return; } // pausar/continuar o vídeo
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
     else if (e.key === 'Home') go(0);
