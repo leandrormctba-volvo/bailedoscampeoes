@@ -61,36 +61,59 @@
     </div></div>`;
 
   // estrela dourada facetada (efeito metálico 3D, luz vindo do alto à esquerda)
+  // versão "luxo": cada face com degradê de ouro polido, aresta dupla chanfrada, quinas vivas,
+  // brilhante no centro e cintilações nas pontas
   const STAR = (() => {
-    const C = 300, R = 280, r = 112, L = [-0.55, -0.83];
+    const C = 300, R = 276, r = 116, L = [-0.55, -0.83];
     const P = (a, rad) => [C + rad * Math.cos(a * Math.PI / 180), C + rad * Math.sin(a * Math.PI / 180)];
-    const lo = [96, 56, 6], hi = [255, 246, 205];
-    const col = t => `rgb(${lo.map((v, i) => Math.round(v + (hi[i] - v) * t)).join(',')})`;
-    let facets = '', outline = [];
+    // paleta do ouro: sombra profunda → ouro → ouro claro → reflexo quase branco
+    const pal = [[58, 30, 2], [150, 92, 12], [224, 162, 42], [255, 224, 140], [255, 250, 228]];
+    const col = t => { t = Math.max(0, Math.min(1, t)) * (pal.length - 1); const i = Math.min(pal.length - 2, Math.floor(t)), f = t - i;
+      return `rgb(${pal[i].map((v, k) => Math.round(v + (pal[i + 1][k] - v) * f)).join(',')})`; };
+    const f1 = v => v.toFixed(1);
+    let defs = '', facets = '', ridges = '', outline = [];
     for (let k = 0; k < 5; k++) {
       const a = -90 + 72 * k, O = P(a, R), Ia = P(a - 36, r), Ib = P(a + 36, r);
       outline.push(Ia, O);
-      for (const I of [Ia, Ib]) {
-        // normal da face = perpendicular à aresta externa, apontando para fora
+      [Ia, Ib].forEach((I, j) => {
         let nx = -(O[1] - I[1]), ny = O[0] - I[0];
         const mx = (O[0] + I[0]) / 2 - C, my = (O[1] + I[1]) / 2 - C;
         if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
-        const n = Math.hypot(nx, ny), t = Math.max(0, Math.min(1, .5 + .55 * ((nx / n) * L[0] + (ny / n) * L[1])));
-        facets += `<path d="M${C} ${C}L${I.map(v => v.toFixed(1))}L${O.map(v => v.toFixed(1))}Z" fill="${col(t)}"/>`;
-      }
+        const n = Math.hypot(nx, ny), t = .5 + .6 * ((nx / n) * L[0] + (ny / n) * L[1]);
+        // degradê do centro para a ponta (metal polido): escuro no miolo, claro na borda
+        const id = `sf${k}${j}`;
+        defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${C}" y1="${C}" x2="${f1((O[0] + I[0]) / 2)}" y2="${f1((O[1] + I[1]) / 2)}">
+          <stop offset="0" stop-color="${col(t - .28)}"/><stop offset=".55" stop-color="${col(t)}"/><stop offset=".9" stop-color="${col(t + .22)}"/><stop offset="1" stop-color="${col(t - .05)}"/></linearGradient>`;
+        facets += `<path d="M${C} ${C}L${I.map(f1)}L${O.map(f1)}Z" fill="url(#${id})"/>`;
+      });
+      // quinas: do centro às pontas (claras) e aos vales (escuras)
+      ridges += `<path d="M${C} ${C}L${O.map(f1)}" stroke="#fff6d8" stroke-opacity=".75" stroke-width="2.2"/>`;
+      ridges += `<path d="M${C} ${C}L${Ia.map(f1)}" stroke="#3a1e02" stroke-opacity=".55" stroke-width="1.6"/>`;
     }
-    const pts = outline.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L');
+    const pts = outline.map(p => p.map(f1).join(' ')).join(' L');
+    // cintilações (estrelinhas de 4 pontas) em 3 pontas da estrela
+    const glint = (x, y, s, d) => `<path class="glint" style="animation-delay:${d}s" transform="translate(${f1(x)} ${f1(y)}) scale(${s})"
+      d="M0 -30 C2 -6 6 -2 30 0 C6 2 2 6 0 30 C-2 6 -6 2 -30 0 C-6 -2 -2 -6 0 -30Z" fill="#fffdf2"/>`;
+    const T = P(-90, R), TR = P(-18, R), BL = P(126, R);
     return `
-    <svg class="star-svg" viewBox="0 0 600 600" aria-label="Estrela dourada">
-      <defs>
-        <radialGradient id="sg" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <svg class="star-svg lux" viewBox="0 0 600 600" aria-label="Estrela dourada">
+      <defs>${defs}
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#c98a1c"/><stop offset=".6" stop-color="#ffe08a"/><stop offset="1" stop-color="#7a4a08"/></linearGradient>
+        <radialGradient id="sg" cx=".4" cy=".34" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gem" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff6d0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <clipPath id="starclip"><path d="M${pts}Z"/></clipPath>
       </defs>
+      <path d="M${pts}Z" fill="none" stroke="#2a1500" stroke-opacity=".55" stroke-width="16" stroke-linejoin="round"/>
       <g class="starfaces">${facets}</g>
+      <g fill="none" stroke-linecap="round">${ridges}</g>
       <path d="M${pts}Z" fill="url(#sg)"/>
       <g clip-path="url(#starclip)"><rect class="shinebar" x="-200" y="-40" width="120" height="700" fill="url(#shine)" transform="skewX(-18)"/></g>
-      <path d="M${pts}Z" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-linejoin="round" opacity=".85"/>
+      <path d="M${pts}Z" fill="none" stroke="url(#rim)" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M${pts}Z" fill="none" stroke="#fffbe8" stroke-opacity=".7" stroke-width="1.4" stroke-linejoin="round" transform="translate(${C} ${C}) scale(.955) translate(-${C} -${C})"/>
+      <circle cx="${C}" cy="${C}" r="34" fill="url(#gem)"/>
+      <path d="M${C} ${C - 16}L${C + 6} ${C}L${C} ${C + 16}L${C - 6} ${C}Z" fill="#fff"/>
+      ${glint(T[0], T[1] + 6, 1.1, 0)}${glint(TR[0] - 4, TR[1] + 3, .8, 1.3)}${glint(BL[0] + 6, BL[1] - 6, .7, 2.4)}
     </svg>`;
   })();
 

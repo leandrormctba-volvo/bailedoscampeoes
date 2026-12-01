@@ -373,3 +373,14 @@ html:not(.portrait) .sbox-t.long { font-size: 56px; }
 #hud { pointer-events: none; }
 #hud .ctrls { z-index: 1; }
 #hud:hover::after, #hud.open::after { pointer-events: none; }
+
+/* estrela "luxo": cintilações nas pontas e brilho mais rico */
+.star-svg.lux { overflow: visible; }
+.star-svg.lux .glint { transform-box: fill-box; transform-origin: center; animation: glint 3.6s ease-in-out infinite; filter: drop-shadow(0 0 6px #fff3b0); }
+@keyframes glint { 0%, 100% { opacity: 0; scale: .2; } 12% { opacity: 1; scale: 1; } 26% { opacity: 0; scale: .3; } }
+.g-star .star-svg.lux, .b-star .star-svg.lux { filter: drop-shadow(0 0 18px rgba(255,214,110,.9)) drop-shadow(0 0 48px rgba(242,182,50,.45)) drop-shadow(0 22px 30px rgba(0,0,0,.55)); }
+.still .star-svg.lux .glint { animation: none; opacity: .9; }
+/* capa: estrela um pouco maior */
+.t-gala .g-star { width: 300px; height: 260px; }
+.t-gala .g-star .star-svg { width: 250px; height: 250px; }
+.t-gala .gala { top: 195px; }
