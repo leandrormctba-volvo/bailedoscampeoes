@@ -344,6 +344,14 @@
     if (bits.length) requestAnimationFrame(cfStep); else { cfRun = false; cx.clearRect(0, 0, cf.width, cf.height); }
   }
 
+  // nome da modalidade no box: diminui a letra até a palavra mais longa caber inteira (nunca quebra no meio)
+  function fitText(el) {
+    el.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 28) { fs -= 2; el.style.fontSize = fs + 'px'; }
+  }
+  if (document.fonts) document.fonts.ready.then(() => { if (cur >= 0) slides[cur].querySelectorAll('.sbox-t').forEach(fitText); });
+
   // navegação
   let cur = -1, auto = false, autoT = null;
   const prog = document.getElementById('progress'), counter = document.getElementById('counter');
@@ -360,6 +368,7 @@
     s.classList.add('active');
     // reinicia animações
     s.querySelectorAll('.rv,.zoomIn,.frame,.bgimg').forEach(el => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; });
+    s.querySelectorAll('.sbox-t').forEach(fitText);
     s.querySelectorAll('[data-count]').forEach(el => STILL ? (el.textContent = (el.dataset.pre || '') + (+el.dataset.count).toLocaleString('pt-BR')) : countUp(el));
     const type = s.dataset.type;
     // confete: na Opção 2 só no slide final (nos premiados foi retirado, para ficar mais limpo)

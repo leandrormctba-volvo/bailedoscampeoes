@@ -352,7 +352,7 @@ body:has(.slide.active.t-gala) .brand img { height: calc(56px * var(--k, 1)); }
 /* nome da modalidade no box: a Volvo Novum é mais larga que a Anton */
 html:not(.portrait) .sbox-t { font-size: 74px; line-height: 1.02; }
 html:not(.portrait) .sbox-t.long { font-size: 56px; }
-.sbox-t { overflow-wrap: anywhere; }
+.sbox-t { overflow-wrap: normal; word-break: normal; hyphens: none; align-self: stretch; width: 100%; text-align: center; overflow: hidden; }
 /* celular: lista das aberturas "Modalidades" em uma coluna (nomes longos cabem) */
 .portrait .mlist { grid-template-columns: 1fr !important; width: auto !important; max-width: 100%; }
 .portrait .mlist span { white-space: normal; }
