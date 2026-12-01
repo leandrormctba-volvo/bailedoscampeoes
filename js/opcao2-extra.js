@@ -9,7 +9,7 @@
    ========================================================= */
 (function () {
   const D = window.DECK;
-  const V = n => 'video/' + n + '.mp4?v=2'; // ?v=2: força baixar a versão nova dos vídeos
+  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' || n === 'futevolei' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
 
   // premiados: box 3D com a modalidade no lugar da foto
@@ -22,7 +22,7 @@
 
   // 2) vídeo do slide 4 = compilado das modalidades
   const vi = D.findIndex(s => s.type === 'video');
-  if (vi >= 0) D[vi] = { type: 'vfile', src: V('compilado').replace('v=2','v=3'), poster: P('compilado'), title: 'O esporte movimentou a AV em 2026' };
+  if (vi >= 0) D[vi] = { type: 'vfile', src: V('compilado').replace('v=2','v=4'), poster: P('compilado'), title: 'O esporte movimentou a AV em 2026' };
 
   // 2b) "O ano em números": texto das modalidades
   const nb = D.find(s => s.type === 'numbers');
@@ -61,7 +61,8 @@
   //    chave = nome do esporte no data.js (campo sport)
   const VIDEOS = {
     'Corrida Associação Volvo': 'corrida',
-    'Poker': 'poker',
+    // Poker: sem vídeo por enquanto
+    'Futevôlei': 'futevolei',
     'Truco': 'truco',
     'Xadrez': 'xadrez',
     'Basquete 3x3': 'basquete',
