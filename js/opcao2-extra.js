@@ -9,7 +9,7 @@
    ========================================================= */
 (function () {
   const D = window.DECK;
-  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' || n === 'futevolei' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
+  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' ? 4 : n === 'futevolei' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
 
   // premiados: box 3D com a modalidade no lugar da foto
