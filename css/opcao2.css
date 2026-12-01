@@ -356,3 +356,20 @@ html:not(.portrait) .sbox-t.long { font-size: 56px; }
 /* celular: lista das aberturas "Modalidades" em uma coluna (nomes longos cabem) */
 .portrait .mlist { grid-template-columns: 1fr !important; width: auto !important; max-width: 100%; }
 .portrait .mlist span { white-space: normal; }
+
+/* ============ CONTROLES: viram um ícone discreto; ao passar o mouse, abrem ============ */
+#hud .bar { opacity: .35; }
+#hud .ctrls { opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
+#hud::after { content: '⋯'; position: absolute; right: 18px; bottom: 14px; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 22px; line-height: 1; color: rgba(255,255,255,.55);
+  background: rgba(4,24,31,.45); border: 1px solid rgba(255,255,255,.18); transition: opacity .25s; pointer-events: auto; cursor: pointer; }
+/* área invisível no canto que, ao passar o mouse, mostra os controles */
+#hud .ctrls::before { content: ''; position: absolute; inset: -40px -20px -20px -40px; }
+#hud:hover .ctrls, #hud:focus-within .ctrls, #hud.open .ctrls { opacity: 1; transform: none; pointer-events: auto; }
+#hud:hover::after, #hud.open::after { opacity: 0; }
+/* o ícone continua visível mesmo com o mouse parado (só bem discreto) */
+#hud.hide { opacity: 1; }
+#hud.hide::after { opacity: .35; }
+#hud { pointer-events: none; }
+#hud .ctrls { z-index: 1; }
+#hud:hover::after, #hud.open::after { pointer-events: none; }

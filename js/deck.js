@@ -501,7 +501,15 @@
   ['play', 'pause', 'ended'].forEach(ev => host.addEventListener(ev, syncPause, true));
   host.addEventListener('click', e => {
     if (e.target.closest('[data-vpause]')) { e.stopPropagation(); togglePause(); return; }
-    if (e.target.closest('[data-next]') || e.target.closest('.t-vfile')) next();
+    if (e.target.closest('[data-next]')) { e.stopPropagation(); next(); return; }
+    if (!window.O2_SPORTBOX && e.target.closest('.t-vfile')) next();
+  });
+  // Opção 2: clique em qualquer lugar da tela vira a página — lado direito avança, lado esquerdo volta
+  // celular: tocar no ícone abre/fecha os controles
+  document.getElementById('hud').addEventListener('click', e => { if (e.target.id === 'hud') e.currentTarget.classList.toggle('open'); });
+  if (window.O2_SPORTBOX) addEventListener('click', e => {
+    if (e.button !== 0 || e.target.closest('#hud, a, button, input, iframe, .vitem, [data-vpause], [data-next]')) return;
+    if (e.clientX >= innerWidth / 2) next(); else prev();
   });
 
   addEventListener('keydown', e => {
