@@ -184,7 +184,7 @@
     image: s => `<img class="fullimg" src="${s.img}" alt="${esc(s.alt || '')}">`,
 
     // vídeo (arquivo) ocupando a tela toda; toca sozinho ao entrar no slide
-    vfile: s => `<video class="vfull" ${LITE ? 'data-src' : 'src'}="${s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline title="${esc(s.title || '')}"></video>
+    vfile: s => `<video class="vfull" ${LITE ? 'data-src' : 'src'}="${s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline${s.hold ? ' loop' : ''} title="${esc(s.title || '')}"></video>
       ${s.hold ? '' : `<div class="vlabel"><i>▶</i>Vídeo · ${esc(s.title || '')}</div>`}
       ${s.hold ? '<div class="vhold"></div>' : '<button class="vpause" data-vpause type="button" title="Pausar / continuar o vídeo (tecla K)"><i>❚❚</i><span>Pausar</span></button>'}`,
 

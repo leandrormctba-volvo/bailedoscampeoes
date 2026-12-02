@@ -18,7 +18,7 @@
   // 1) capa = Arte 8
   const ci = D.findIndex(s => s.type === 'cover');
   // (montada ao vivo: fundo na tela toda, brilhos caindo e logo no rodapé)
-  // capa = vinheta animada (toca ao abrir e fica parada no último quadro, que é a própria capa)
+  // capa = vinheta animada (toca ao abrir e fica repetindo até mudar de slide)
   if (ci >= 0) D[ci] = { type: 'vfile', src: V('vinheta'), poster: P('vinheta'), title: 'Melhores do Ano 2026', hold: true };
 
   // 2) vídeo do slide 4 = compilado das modalidades
