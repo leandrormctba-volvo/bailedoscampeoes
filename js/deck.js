@@ -185,8 +185,8 @@
 
     // vídeo (arquivo) ocupando a tela toda; toca sozinho ao entrar no slide
     vfile: s => `<video class="vfull" ${LITE ? 'data-src' : 'src'}="${s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline title="${esc(s.title || '')}"></video>
-      <div class="vlabel"><i>▶</i>Vídeo · ${esc(s.title || '')}</div>
-      <button class="vpause" data-vpause type="button" title="Pausar / continuar o vídeo (tecla K)"><i>❚❚</i><span>Pausar</span></button>`,
+      ${s.hold ? '' : `<div class="vlabel"><i>▶</i>Vídeo · ${esc(s.title || '')}</div>`}
+      ${s.hold ? '<div class="vhold"></div>' : '<button class="vpause" data-vpause type="button" title="Pausar / continuar o vídeo (tecla K)"><i>❚❚</i><span>Pausar</span></button>'}`,
 
     photo: s => `
       <div class="photoslide top">
@@ -512,7 +512,7 @@
   // botão pausar/continuar do vídeo (não passa de slide)
   function togglePause() {
     const v = slides[cur].querySelector('video.vfull'); if (!v) return;
-    if (v.paused || v.ended) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    if (v.paused || v.ended) { v.muted = false; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
   }
   const syncPause = e => {
     const v = e.target; if (!v.matches || !v.matches('video.vfull')) return;

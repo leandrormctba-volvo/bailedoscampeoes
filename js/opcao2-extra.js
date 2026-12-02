@@ -9,7 +9,7 @@
    ========================================================= */
 (function () {
   const D = window.DECK;
-  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' ? 4 : n === 'futevolei' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
+  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' ? 5 : n === 'futevolei' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
 
   // premiados: box 3D com a modalidade no lugar da foto
@@ -18,7 +18,8 @@
   // 1) capa = Arte 8
   const ci = D.findIndex(s => s.type === 'cover');
   // (montada ao vivo: fundo na tela toda, brilhos caindo e logo no rodapé)
-  if (ci >= 0) D[ci] = { type: 'gala' };
+  // capa = vinheta animada (toca ao abrir e fica parada no último quadro, que é a própria capa)
+  if (ci >= 0) D[ci] = { type: 'vfile', src: V('vinheta'), poster: P('vinheta'), title: 'Melhores do Ano 2026', hold: true };
 
   // 2) vídeo do slide 4 = compilado das modalidades
   const vi = D.findIndex(s => s.type === 'video');
