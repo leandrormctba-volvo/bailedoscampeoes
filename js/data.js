@@ -169,7 +169,7 @@ window.DECK = [
   { type: 'race', group: 'Duplas', sport: 'Vôlei de Areia', stage: '2026',
     img: F('areia'),
     cols: [
-      { title: 'Feminino', rows: [['Marcela Imoski\nGisele', 'Dupla campeã', 1]] },
+      { title: 'Feminino', rows: [['Marcela Imoski\nGisele Anishi', 'Dupla campeã', 1]] },
       { title: 'Masculino', rows: [['Lucas Santos\nAlexsandro Vargas', 'Dupla campeã', 1]] }
     ] },
 

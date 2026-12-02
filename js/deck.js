@@ -57,7 +57,7 @@
     <div class="sbox zoomIn" ${d(1)}><div class="sbox-face">
       <div class="sbox-t${s.sport.length > 14 ? ' long' : ''}">${esc(s.sport)}</div>
       ${s.stage && !/^\d{4}$/.test(s.stage) ? `<div class="sbox-s">${esc(s.stage)}</div>` : ''}
-      <div class="sbox-k">Campeões 2026</div>
+      <div class="sbox-k">${esc(s.boxk || 'Campeões 2026')}</div>
     </div></div>`;
 
   // estrela dourada facetada (efeito metálico 3D, luz vindo do alto à esquerda)
@@ -272,9 +272,9 @@
     team: s => window.O2_SPORTBOX ? `
       <div class="teamslide sb">${SBOX(s)}
         <div class="sbteam">
-          <div class="teamlbl rv" ${d(3)}>Equipe campeã</div>
-          <div class="teamname goldtext rv ${s.team.length > 12 ? 'sm' : ''}" ${d(4)}>${esc(s.team)}</div>
-          ${s.members ? `<div class="members rv" ${d(5)}>${s.members.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
+          <div class="teamlbl rv" ${d(3)}>${esc(s.label || 'Equipe campeã')}</div>
+          ${s.team ? `<div class="teamname goldtext rv ${s.team.length > 12 ? 'sm' : ''}" ${d(4)}>${esc(s.team)}</div>` : ''}
+          ${s.members ? `<div class="members rv${s.members.length > 16 ? ' many' : ''}" ${d(5)}>${s.members.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
         </div>
       </div>` : `
       <div class="teamslide">

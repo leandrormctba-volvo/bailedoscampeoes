@@ -384,3 +384,11 @@ html:not(.portrait) .sbox-t.long { font-size: 56px; }
 .t-gala .g-star { width: 300px; height: 260px; }
 .t-gala .g-star .star-svg { width: 250px; height: 250px; }
 .t-gala .gala { top: 195px; }
+
+/* equipe com muitos nomes (ex.: Copa do Mundo Futebol, 20 atletas) */
+.sbteam .members.many { gap: 10px; }
+.sbteam .members.many span { font-size: 22px; padding: 7px 16px; }
+.portrait .sbteam .members.many span { font-size: 24px; padding: 8px 16px; }
+
+/* lista de modalidades das aberturas: nome comprido quebra a linha em vez de sair da caixa */
+.t-divider .mlist span { white-space: normal; font-size: 54px; line-height: 1.1; }

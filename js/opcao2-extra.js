@@ -9,7 +9,7 @@
    ========================================================= */
 (function () {
   const D = window.DECK;
-  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' ? 5 : n === 'futevolei' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
+  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' ? 5 : n === 'futevolei' ? 3 : n === 'poker' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
 
   // premiados: box 3D com a modalidade no lugar da foto
@@ -62,19 +62,32 @@
   //    chave = nome do esporte no data.js (campo sport)
   const VIDEOS = {
     'Corrida Associação Volvo': 'corrida',
-    // Poker: sem vídeo por enquanto
+    'Poker': 'poker',                   // fotos da pasta POKER
     'Futevôlei': 'futevolei',
     'Truco': 'truco',
     'Xadrez': 'xadrez',
     'Basquete 3x3': 'basquete',
     'Fut-7 Feminino': 'fut7-feminino',
-    'Fut-7 35+': 'fut7'
+    'Fut-7 Livre': 'fut7',              // Copa do Mundo Fut 7 (masculino)
+    'Fut-7 35+': 'fut7-35',             // antigo "Master", com os textos trocados para 35+
+    'Copa do Mundo Futebol': 'futebol'  // futebol de campo (fotos do Drive)
   };
-  // vídeos que ainda não têm slide de premiados: entram logo depois do Fut-7 35+
+  // Copa do Mundo Futebol (futebol de campo): vídeo + slide com os participantes, logo depois do Fut-7 35+
+  const FUTEBOL = { type: 'team', sport: 'Copa do Mundo Futebol', team: '', label: 'Participantes', boxk: 'Temporada 2026',
+    img: 'img/videos/futebol.jpg',
+    members: ['André Luis Teixeira', 'Adriano Ribeiro', 'Aguinaldo Andrioli Júnior', 'Ander Correia', 'Clemilson Macedo de Assis',
+      'Eduardo Oliveira Xavier', 'Fernando Cirilo da Silva', 'Guilherme Sostak', 'Guilherme Vieira Leal', 'Jhonatas Rinaldi de Moraes',
+      'José Fernando Santos', 'Juari Lourenço Coelho', 'Junerson dos Santos', 'Luiz Augusto Pinheiro Filho', 'Nilton Ribeiro Júnior',
+      'Rodrigo de Lima Santos', 'Rubenigue Soares', 'Thiago Oliveira da Cruz', 'Vander Augusto', 'Wellington Reis Vieira'] };
+  // vídeos que ainda não têm slide de premiados: entram logo depois do Futebol
   const EXTRAS_DEPOIS_DO_FUT7 = [
-    ['fut7-master', 'Copa do Mundo Fut-7 Master'],
     ['fut7-interempresas', 'Interempresas Fut-7']
   ];
+  const cdi = D.findIndex(s => s.type === 'divider' && s.sub === 'Coletivas');
+  if (cdi >= 0) D[cdi] = Object.assign({}, D[cdi], { list: D[cdi].list.flatMap(x => x === 'Fut-7 35+' ? [x, 'Futebol de Campo'] : [x]) });
+  const f35 = D.findIndex(s => s.type === 'team' && s.sport === 'Fut-7 35+');
+  if (f35 >= 0) D.splice(f35 + 1, 0, FUTEBOL);
+
   const out = [];
   D.forEach(s => {
     const k = s.sport && VIDEOS[s.sport];
@@ -92,8 +105,28 @@
         { title: 'Masculino', rows: c.rows.filter(r => r[1] === 'Masculino').map(r => [r[0], tit(r, false), r[2]]) }
       ] })));
     } else out.push(s);
-    if (s.type === 'team' && s.sport === 'Fut-7 35+')
+    if (s === FUTEBOL || (s.type === 'team' && s.sport === 'Copa do Mundo Futebol'))
       EXTRAS_DEPOIS_DO_FUT7.forEach(([f, t]) => out.push({ type: 'vfile', src: V(f), poster: P(f), title: t }));
+  });
+
+  // 4) nomes: só o primeiro e o último nome em toda a apresentação
+  //    "da/de/do/dos/das" antes do último nome continua (ex.: Junerson dos Santos);
+  //    Júnior/Filho/Neto ficam junto com o sobrenome (ex.: Nilton Ribeiro Júnior)
+  const PART = /^(da|de|do|das|dos|e)$/i, SUF = /^(j[uú]nior|jr\.?|filho|neto|sobrinho)$/i;
+  const cap = w => PART.test(w) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1);
+  const curto = nome => nome.split('\n').map(linha => {
+    const m = linha.match(/^(.*?)(\s*\(.*\))?$/); // mantém "(goleiro)"
+    const p = m[1].trim().split(/\s+/).map(cap);
+    if (p.length <= 2) return p.join(' ') + (m[2] || '');
+    let fim = p.length - 1;
+    if (SUF.test(p[fim]) && fim > 1) fim--;               // sobrenome antes do Júnior/Filho
+    const ini = fim > 1 && PART.test(p[fim - 1]) ? fim - 1 : fim;
+    return [p[0]].concat(p.slice(ini)).join(' ') + (m[2] || '');
+  }).join('\n');
+  out.forEach(s => {
+    if (s.cols) s.cols = s.cols.map(c => Object.assign({}, c, { rows: c.rows.map(r => [curto(r[0])].concat(r.slice(1))) }));
+    if (s.people) s.people = s.people.map(p => Object.assign({}, p, { name: curto(p.name) }));
+    if (s.members) s.members = s.members.map(curto);
   });
   window.DECK = out;
 })();
