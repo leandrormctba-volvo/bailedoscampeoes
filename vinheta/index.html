@@ -22,14 +22,14 @@ html, body { height: 100%; overflow: hidden; background: #000; }
     linear-gradient(160deg, #0e4351 0%, #08303b 45%, #031419 100%); }
 #vig { background: radial-gradient(ellipse at center, transparent 50%, rgba(1,8,11,.6)); }
 #lines line { stroke: rgba(255,226,160,.5); stroke-width: 2.2; fill: none; }
-#flash { background: radial-gradient(circle at 50% 31%, rgba(255,246,214,.9), rgba(255,214,120,.25) 30%, transparent 60%); opacity: 0; mix-blend-mode: screen; }
+#flash { background: radial-gradient(circle at 50% 26%, rgba(255,246,214,.9), rgba(255,214,120,.25) 30%, transparent 60%); opacity: 0; mix-blend-mode: screen; }
 
 /* logo Associação Volvo, no alto */
 #logo { position: absolute; left: 0; right: 0; top: 78px; display: flex; justify-content: center; }
 #logo img { height: 56px; filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
 
 /* emblema */
-.gala { position: absolute; left: 0; right: 0; top: 215px; display: flex; flex-direction: column; align-items: center; }
+.gala { position: absolute; left: 0; right: 0; top: 170px; display: flex; flex-direction: column; align-items: center; }
 .g-star { position: relative; width: 260px; height: 230px; display: grid; place-items: center; }
 .g-star .star-svg { position: relative; width: 210px; height: 210px; filter: drop-shadow(0 0 26px rgba(255,214,110,.85)) drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
 .g-glow { position: absolute; inset: -170px; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,140,.55), rgba(242,182,50,.14) 35%, transparent 62%); }
@@ -46,12 +46,17 @@ html, body { height: 100%; overflow: hidden; background: #000; }
 .g-word.shine { position: absolute; inset: 0; filter: none; mix-blend-mode: screen;
   background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%) no-repeat;
   background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
-.g-rule { display: flex; align-items: center; gap: 26px; margin-top: 32px; }
-.g-rule i { display: block; width: 300px; height: 3px; background: linear-gradient(90deg, transparent, #f2b632); }
+.g-rule { display: flex; align-items: center; gap: 30px; margin-top: 22px; }
+.g-rule i { display: block; width: 240px; height: 3px; background: linear-gradient(90deg, transparent, #f2b632); }
 .g-rule i.r { background: linear-gradient(90deg, #f2b632, transparent); }
 .g-rule b { width: 14px; height: 14px; background: #f2b632; transform: rotate(45deg); }
-.g-rule span { font-family: 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 900; font-size: 64px; letter-spacing: .08em; color: #fff; display: flex; }
-.g-rule span em { font-style: normal; display: inline-block; }
+/* 2026: mesmo dourado e mesmo tamanho de MELHORES DO ANO, na fonte Volvo Broad */
+@font-face { font-family: 'Volvo Broad'; src: local('VolvoBroadSpread-Regular'), local('Volvo Broad Spread Regular'), local('Volvo Broad Spread'); }
+.g-rule span { font-family: 'Volvo Broad', 'Volvo Broad Spread', 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 400; font-size: 180px; line-height: 1; letter-spacing: .02em; display: flex;
+  filter: drop-shadow(0 6px 0 rgba(60,34,4,.55)) drop-shadow(0 18px 40px rgba(0,0,0,.55)); }
+.g-rule span em { font-style: normal; display: inline-block; padding: 0 .01em;
+  background: linear-gradient(180deg, #fff6d6 0%, #f6d27a 30%, #f2b632 50%, #a8680f 58%, #e9b94f 78%, #fff1c1 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
 #fade { background: #000; }
 </style>
 </head>
@@ -127,7 +132,7 @@ const glit = Array.from({ length: 380 }, () => {
     vy: ((big ? .25 : .35) + rnd() * (big ? .5 : 1.25)) * 60, sw: .4 + rnd() * 1.2, sf: .3 + rnd() * 1.2, ph: rnd() * 6.28,
     tw: 1.5 + rnd() * 4, hue: 38 + rnd() * 12, lit: 58 + rnd() * 25 };
 });
-const SC = [960, 215 + 115]; // centro da estrela
+const SC = [960, 170 + 115]; // centro da estrela
 const TB = 2.2;               // momento em que a estrela "chega"
 const burst = Array.from({ length: 140 }, () => {
   const a = rnd() * 6.283, v = 250 + Math.pow(rnd(), .6) * 900;
