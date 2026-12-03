@@ -423,28 +423,61 @@
   host.addEventListener('ended', e => { if (auto && e.target.matches('video.vfull') && slides[cur].contains(e.target)) next(); }, true);
   // baixa todos os vídeos em segundo plano, um por vez e na ordem da apresentação,
   // para que estejam inteiros no computador quando chegar a vez de cada um (sem travar)
+  let baixando = null; // download em segundo plano em andamento (para poder interromper)
   (async function baixarVideos() {
     if (new URLSearchParams(location.search).has('nofetch')) return; // capturas/PDF: não baixa os vídeos
     // celular/tablet: NÃO baixa tudo antes (guardar ~125 MB de vídeo na memória faz o navegador do celular travar);
     // lá cada vídeo carrega só quando chega a vez dele
     const pouco = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 900 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
     if (pouco) return;
-    for (const v of files) {
+    // ordem: sempre o próximo vídeo a partir do slide atual (se você pular slides, a fila acompanha).
+    // O vídeo do slide que está na tela não entra na fila: ele já carrega sozinho, e baixar ele de novo
+    // ao mesmo tempo dividiria a internet e faria ele travar.
+    const pos = v => slides.findIndex(s => s.contains(v));
+    const naTela = v => cur >= 0 && slides[cur].contains(v);
+    const dist = v => (pos(v) - Math.max(cur, 0) + slides.length) % slides.length;
+    const falta = new Set(files);
+    await new Promise(r => setTimeout(r, 1500)); // espera o primeiro slide abrir
+    while (falta.size) {
+      const fila = [...falta].filter(v => !naTela(v)).sort((a, b) => dist(a) - dist(b));
+      if (!fila.length) { await new Promise(r => setTimeout(r, 2000)); continue; }
+      const v = fila[0]; falta.delete(v);
+      const ctrl = new AbortController(); baixando = { v, ctrl };
       try {
-        const blob = await (await fetch(v.getAttribute('src'))).blob();
-        // troca para a cópia baixada (se o vídeo estiver tocando agora, deixa como está)
-        if (v.paused) v.src = URL.createObjectURL(blob);
+        const blob = await (await fetch(v.getAttribute('src'), { signal: ctrl.signal })).blob();
+        const url = URL.createObjectURL(blob);
+        // troca para a cópia baixada só se o vídeo não estiver na tela; se estiver, troca quando sair do slide
+        if (naTela(v)) v.dataset.blob = url; else v.src = url;
         v.dataset.pronto = '1';
-      } catch (e) { /* sem internet: o vídeo carrega normalmente quando o slide abrir */ }
+      } catch (e) {
+        // interrompido porque um vídeo que ainda não estava pronto entrou na tela: volta para a fila
+        // e só continua quando o vídeo da tela já carregou o bastante para tocar até o fim (no máximo 20 s)
+        if (ctrl.signal.aborted) {
+          falta.add(v);
+          for (let k = 0; k < 40; k++) {
+            const at = slides[cur] && slides[cur].querySelector('video.vfull');
+            if (!at || at.readyState >= 4) break;
+            await new Promise(r => setTimeout(r, 500));
+          }
+        }
+        /* sem internet: o vídeo carrega normalmente quando o slide abrir */
+      }
+      baixando = null;
     }
   })();
   function playFile(s) {
-    host.querySelectorAll('video.vfull').forEach(v => { if (!s.contains(v)) v.pause(); });
+    host.querySelectorAll('video.vfull').forEach(v => {
+      if (s.contains(v)) return;
+      v.pause();
+      if (v.dataset.blob) { v.src = v.dataset.blob; delete v.dataset.blob; } // cópia baixada enquanto ele estava na tela
+    });
     const v = s.querySelector('video.vfull');
     // computador: o próximo vídeo já vai carregando. Celular: não (economiza memória)
     const nxt = !LITE && slides[cur + 1] && slides[cur + 1].querySelector('video.vfull');
     if (nxt) nxt.preload = 'auto';
     if (!v) return;
+    // vídeo da tela ainda não baixado: para o download de fundo, para ele ter a internet toda
+    if (!v.dataset.pronto && baixando && baixando.v !== v) baixando.ctrl.abort();
     if (LITE && !v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; // só agora carrega o vídeo
     // tela cheia de verdade (quando a troca de slide veio de um clique ou tecla)
     if (!document.fullscreenElement && document.documentElement.requestFullscreen)
