@@ -24,6 +24,13 @@
   const d = i => `style="--d:${(0.15 + i * 0.09).toFixed(2)}s"`;
   // texto pequeno amarelo acima do título (só aparece se existir no data.js)
   const K = t => t ? `<div class="kicker rv" ${d(0)}>${esc(t)}</div>` : '';
+  // destaques de um slide (s.spot): a cada "próximo", um item vem para a frente com foto(s); "anterior" volta
+  const SPOTS = s => s.spot ? s.spot.map((p, i) => `
+      <div class="spot" data-i="${i}"><div class="spotcard${p.fotos && p.fotos.length ? '' : ' semfoto'}">
+        <div class="spotph">${p.fotos && p.fotos.length ? p.fotos.map(f => `<div style="background-image:url('${f.src}');background-position:${f.pos || 'center'}">${f.label ? `<b>${esc(f.label)}</b>` : ''}</div>`).join('')
+          : `<div class="vazio">${p.icon ? `<span>${p.icon}</span>` : ''}<em>Em breve</em></div>`}</div>
+        <div class="spottx"><small>O que vem por aí</small><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}</div>
+      </div></div>`).join('') : '';
 
   // ícones dos esportes (desenho de linha, na cor dourada)
   const ICONS = {
@@ -154,8 +161,16 @@
         <div class="listhead">${`<div>${head}</div>`}${s.cta ? `<button class="cta rv" ${d(4)} data-next><i>▶</i>${esc(s.cta)}</button>` : ''}</div>
         <div class="items sportsgrid${s.items.length > 10 ? ' g3' : ''}">${items}</div>`;
       return `${head}<div class="items ${s.variant === 'grid' ? 'g3' : s.variant === 'dense' ? 'g3 dense n' + s.items.length + (s.items.length === 10 ? ' c5' : '') : s.variant === 'photos' ? 'g3 photos' : ''}">${items}</div>`
-        + (s.credit ? `<div class="lcredit">${esc(s.credit)}</div>` : '');
+        + (s.credit ? `<div class="lcredit">${esc(s.credit)}</div>` : '') + SPOTS(s);
     },
+
+    // nuvem de palavras (as palavras são posicionadas por layoutCloud quando o slide abre)
+    cloud: s => `
+      <div class="cloudslide">
+        ${K(s.kicker)}<div class="h2 rv" ${d(1)}>${esc(s.title)}</div>
+        <div class="cloud" data-words="${esc(JSON.stringify(s.words))}"></div>
+        <div class="cloudfoot rv" ${d(6)}><span>Foram realizadas</span> <b class="goldtext">${esc(s.big)}</b> <span>${esc(s.line)}</span></div>
+      </div>`,
 
     video: s => `
       <div class="videoslide big">
@@ -387,6 +402,50 @@
   }
   if (document.fonts) document.fonts.ready.then(() => { if (cur >= 0) slides[cur].querySelectorAll('.sbox-t').forEach(fitText); });
 
+  // nuvem de palavras: coloca as palavras em espiral a partir do centro, sem nenhuma encostar em outra.
+  // Começa com letras grandes e vai diminuindo até todas caberem na área. Refaz se o tamanho da área mudar.
+  const cloudReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+  function layoutCloud(el) {
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H || el.dataset.k === W + 'x' + H) return;
+    el.dataset.k = W + 'x' + H;
+    const words = JSON.parse(el.dataset.words);
+    // mede cada palavra já com a fonte que o navegador está usando de verdade (a 100 px; o resto é proporcional)
+    const m = document.createElement('span'); m.style.visibility = 'hidden'; m.style.fontSize = '100px';
+    el.innerHTML = ''; el.appendChild(m);
+    const med = words.map(([t]) => { m.textContent = t; return [m.offsetWidth / 100, m.offsetHeight / 100]; });
+    m.remove();
+    const COR = { 5: '#f2b632', 4: '#ffffff', 3: '#8fd8e0', 2: 'rgba(255,255,255,.82)', 1: 'rgba(143,216,224,.75)' };
+    const PAD = 10, cx = W / 2, cy = H / 2, ar = W / H;
+    const tam = w => 30 + (w - 1) * 11;
+    // tamanho inicial: as palavras ocupando ~50% da área (depois vai diminuindo até caber)
+    let area1 = 0;
+    words.forEach(([, w], i) => { area1 += (med[i][0] * tam(w) + PAD) * (med[i][1] * tam(w) + PAD); });
+    for (let scale = Math.sqrt(W * H * 0.5 / area1); scale > 0.2; scale *= 0.95) {
+      const boxes = [], out = [];
+      let ok = true;
+      for (let i = 0; i < words.length && ok; i++) {
+        const [t, w] = words[i];
+        const fs = Math.round(tam(w) * scale);
+        const tw = med[i][0] * fs, th = med[i][1] * fs;
+        let placed = null;
+        for (let a = 0; a < 900 && !placed; a += 0.35) {   // espiral de Arquimedes, achatada no formato da área
+          const r = 4 * a;
+          const x = cx + r * Math.cos(a) * Math.sqrt(ar) - tw / 2, y = cy + r * Math.sin(a) / Math.sqrt(ar) - th / 2;
+          if (x < 0 || y < 0 || x + tw > W || y + th > H) { if (r > Math.max(W, H)) break; continue; }
+          if (boxes.every(b => x + tw + PAD < b.x || b.x + b.w + PAD < x || y + th + PAD < b.y || b.y + b.h + PAD < y)) placed = { x, y, w: tw, h: th };
+        }
+        if (!placed) ok = false;
+        else { boxes.push(placed); out.push(`<span style="left:${placed.x.toFixed(0)}px;top:${placed.y.toFixed(0)}px;font-size:${fs}px;color:${COR[w]};--d:${(0.25 + i * 0.035).toFixed(2)}s;--dl:-${(((i * 37) % 100) / 100 * 11).toFixed(2)}s">${esc(t)}</span>`); }
+      }
+      if (ok) { el.innerHTML = out.join(''); return; }
+    }
+  }
+  const cloudsNow = () => { if (cur >= 0) slides[cur].querySelectorAll('.cloud').forEach(c => cloudReady.then(() => layoutCloud(c))); };
+  addEventListener('resize', () => setTimeout(cloudsNow, 50));
+  // se uma fonte terminar de carregar depois, refaz a nuvem com as medidas certas
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => { document.querySelectorAll('.cloud').forEach(c => { c.dataset.k = ''; }); cloudsNow(); });
+
   // navegação
   let cur = -1, auto = false, autoT = null;
   const prog = document.getElementById('progress'), counter = document.getElementById('counter');
@@ -400,10 +459,13 @@
     if (cur >= 0) slides[cur].classList.remove('active');
     cur = i;
     const s = slides[cur];
+    // ao entrar num slide, ele sempre começa sem nenhum destaque aberto
+    s.dataset.spot = ''; s.classList.remove('spoton'); s.querySelectorAll('.spot.on').forEach(e => e.classList.remove('on'));
     s.classList.add('active');
     // reinicia animações
     s.querySelectorAll('.rv,.zoomIn,.frame,.bgimg').forEach(el => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; });
     s.querySelectorAll('.sbox-t').forEach(fitText);
+    cloudsNow();
     s.querySelectorAll('[data-count]').forEach(el => STILL ? (el.textContent = (el.dataset.pre || '') + (+el.dataset.count).toLocaleString('pt-BR')) : countUp(el));
     const type = s.dataset.type;
     // confete: na Opção 2 só no slide final (nos premiados foi retirado, para ficar mais limpo)
@@ -415,7 +477,20 @@
     history.replaceState(null, '', '#' + (cur + 1));
     schedule();
   }
-  const next = () => go(cur + 1), prev = () => go(cur - 1);
+  // destaques (O que vem por aí): "próximo" abre o próximo destaque; depois do último, vai para o slide seguinte.
+  // "anterior" volta um destaque; sem destaque aberto, o slide fica como antes e o próximo "anterior" volta de slide.
+  function spotStep(dir) {
+    const s = slides[cur]; if (!s || STILL) return false;
+    const sp = [...s.querySelectorAll('.spot')]; if (!sp.length) return false;
+    const k = s.dataset.spot ? +s.dataset.spot : -1, nk = k + dir;
+    if (nk < -1 || nk >= sp.length) return false;
+    s.dataset.spot = nk;
+    sp.forEach((e, i) => e.classList.toggle('on', i === nk));
+    s.classList.toggle('spoton', nk >= 0);
+    if (nk >= 0) sp[nk].querySelectorAll('h3').forEach(fitText); // título comprido diminui até caber no cartão
+    return true;
+  }
+  const next = () => { if (!spotStep(1)) go(cur + 1); }, prev = () => { if (!spotStep(-1)) go(cur - 1); };
 
   function schedule() {
     clearTimeout(autoT);

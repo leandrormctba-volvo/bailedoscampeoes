@@ -10,11 +10,12 @@
 (function () {
   const D = window.DECK;
   // ?v=: força baixar a versão nova dos vídeos (aumentar quando um vídeo for refeito)
-  const VER = { vinheta: 2, compilado: 4, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7 };
+  const VER = { vinheta: 2, compilado: 5, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7,
+    xadrez: 7, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7 };
   const V = n => 'video/' + n + '.mp4?v=' + (VER[n] || 6);
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
   // versão leve para celular (pasta video/m: 1280x720, formato aceito por qualquer celular)
-  const VM = n => 'video/m/' + n + '.mp4?v=1';
+  const VM = n => 'video/m/' + n + '.mp4?v=' + (VER[n] || 6); // mesma versão do vídeo do computador
 
   // premiados: box 3D com a modalidade no lugar da foto
   window.O2_SPORTBOX = true;
@@ -39,12 +40,28 @@
   const ai = D.findIndex(s => s.type === 'list' && s.title === 'Atividades');
   const mi = D.findIndex(s => s.type === 'list' && s.title === 'Melhorias');
   if (ai >= 0) {
-    const nov = D[ai].items.filter(it => /novidade/i.test(it[2] || ''));
-    D[ai] = Object.assign({}, D[ai], { title: 'Atividades em destaque', items: D[ai].items.filter(it => !/novidade/i.test(it[2] || ''))
-      // Cozinha Fácil: nome com dois pontos e, embaixo (sem negrito, letra menor), as edições realizadas
-      .map(it => /cozinha f/i.test(it[1]) ? [it[0], 'Cozinha Fácil:', it[2], 'Sushi, Pizza, Cozinha Kids e Panetone'] : it) });
-    const novSlide = { type: 'list', variant: 'dense', title: 'Novidades',
-      items: nov.map(it => [it[0], it[1], (it[2] || '').replace(/novidade\s*·?\s*/i, '') || 'Novidade em 2026']) };
+    // "Atividades" vira uma NUVEM DE PALAVRAS com as atividades realizadas em 2026
+    // (fonte: planilha "Kanban calendário" / projeto calendar — 98 atividades realizadas até 30/11/2026).
+    // [nome, peso 1–5]: o peso dá o tamanho da palavra (quantas vezes aconteceu / tamanho do evento)
+    D[ai] = { type: 'cloud', title: 'Atividades 2026', big: 'mais de 95', line: 'atividades pela Associação Volvo em 2026',
+      words: [
+        ['Torneio de Poker', 5], ['Torneio de Truco', 5], ['Arraiá da AV', 5], ['Festa das Crianças', 5], ['Colônia de Férias', 5],
+        ['Cozinha Fácil', 4], ['Circuito das Estações', 4], ['Corrida AV', 4], ['Jogos do Brasil na Copa', 4], ['Copa AV de Fut 7', 4],
+        ['Halloween Kids', 4], ['Noite do Horror', 4], ['Baile Flashback', 4], ['Campeonato de Futebol', 4],
+        ['Degustação de Vinhos', 3], ['Circuito de Tênis', 3], ['Tênis de Mesa', 3], ['Vôlei de Areia', 3], ['Torneio de Xadrez', 3],
+        ['Basquete 3x3', 3], ['Encontro de Carros Antigos', 3], ['Copa Volvo de Vôlei', 3], ['Dia das Mães', 3], ['Dia dos Pais', 3],
+        ['Dia das Mulheres', 3], ['Evento de Páscoa', 3], ['Carnaval Infantil', 3], ['Excursão Beto Carrero', 3],
+        ['Futevôlei', 2], ['Night Run', 2], ['Maratona de Curitiba', 2], ['Meia Maratona', 2], ['The Hardest Run', 2],
+        ['Passeio Ilha do Mel', 2], ['Caminhada ao Anhangava', 2], ['Passeio Ecológico', 2], ['Cozinha Kids', 2], ['Curso de Drinks', 2],
+        ['Corridas de Rua', 2]
+      ] };
+    // Novidades: cada uma com uma frase curta explicando por que ela é especial
+    const novSlide = { type: 'list', variant: 'dense', title: 'Novidades', items: [
+      ['', 'Halloween Kids', '110 participantes'],
+      ['', 'Ginástica Rítmica', 'Novidade em 2026', 'Uma tendência: a procura apareceu nas aulas de balé e virou atividade própria'],
+      ['', 'Fut-7 Feminino', 'Novidade em 2026', 'Depois de muito tempo, a AV voltou a ter uma competição própria de futebol feminino'],
+      ['', 'Tênis de Mesa adulto e infanto‑juvenil', 'Novidade em 2026', 'Uma demanda que veio da Viking virou modalidade da AV em 2026 e continua em 2027']
+    ] };
     if (mi >= 0) D[mi] = novSlide; else D.splice(ai + 1, 0, novSlide);
   }
 
@@ -56,7 +73,19 @@
     ['img/proximos/cosplay.jpg', 'Evento Cosplay'],
     ['img/proximos/reveillon.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
     ['img/proximos/excursoes.jpg', 'Excursões Internacionais', 'Machu Picchu e Bariloche']
-  ], credit: 'Fotos ilustrativas (Wikimedia Commons): Christopher Brown, CC BY 2.0 · Leandro Neumann Ciuffo, CC BY 2.0 · Diego Delso, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0' });
+  ], credit: 'Fotos ilustrativas (Wikimedia Commons): Christopher Brown, CC BY 2.0 · Leandro Neumann Ciuffo, CC BY 2.0 · Diego Delso, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0',
+    // destaques: a cada "próximo" (seta, clique ou botão), um item vem para a frente com a foto; "anterior" volta.
+    // Sem foto ainda (academia, escritório): aparece "Em breve" — para pôr a foto, use fotos: [{ src: 'img/proximos/academia.jpg' }]
+    spot: [
+      { t: 'Nova Academia' },
+      { t: 'Novo Escritório AV' },
+      { t: 'Evento Cosplay', fotos: [{ src: 'img/proximos/cosplay.jpg' }] },
+      { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon.jpg' }] },
+      // excursoes.jpg tem as duas fotos lado a lado: Machu Picchu à esquerda, Bariloche à direita
+      { t: 'Excursões Internacionais', s: 'Machu Picchu e Bariloche', fotos: [
+        { src: 'img/proximos/excursoes.jpg', pos: '0% 50%', label: 'Machu Picchu' },
+        { src: 'img/proximos/excursoes.jpg', pos: '100% 50%', label: 'Bariloche' } ] }
+    ] });
 
   // 2e) slide de ligação entre "Nosso time" e a premiação
   const ti = D.findIndex(s => s.type === 'photo');
@@ -83,18 +112,48 @@
   // Copa do Mundo Futebol (futebol de campo): vídeo + slide com os participantes, logo depois do Fut-7 35+
   const FUTEBOL = { type: 'team', sport: 'Copa do Mundo Futebol', team: '', label: 'Participantes', boxk: 'Temporada 2026',
     img: 'img/videos/futebol.jpg',
-    members: ['André Luis Teixeira', 'Adriano Ribeiro', 'Aguinaldo Andrioli Júnior', 'Ander Correia', 'Clemilson Macedo de Assis',
+    members: ['André Luis Teixeira', 'Adriano Ribeiro', 'Aguinaldo Andrioli Júnior', 'Ander Correia', 'Cauê Teixeira', 'Clemilson Macedo de Assis',
       'Eduardo Oliveira Xavier', 'Fernando Cirilo da Silva', 'Guilherme Sostak', 'Guilherme Vieira Leal', 'Jhonatas Rinaldi de Moraes',
       'José Fernando Santos', 'Juari Lourenço Coelho', 'Junerson dos Santos', 'Luiz Augusto Pinheiro Filho', 'Nilton Ribeiro Júnior',
       'Rodrigo de Lima Santos', 'Rubenigue Soares', 'Thiago Oliveira da Cruz', 'Vander Augusto', 'Wellington Reis Vieira'] };
   // (o vídeo da Interempresas Fut-7 saiu da apresentação)
   // "Vôlei de Quadra Masculino" passa a se chamar "Voleibol Masculino"
   const VOLEI = 'Voleibol Masculino';
-  D.forEach((s, i) => { if (s.sport === 'Vôlei de Quadra Masculino') D[i] = Object.assign({}, s, { sport: VOLEI }); });
+  // equipe Brasil (campeã): nomes completos da ficha de inscrição (Torneio de Vôlei de Quadra 2026);
+  // na tela aparecem só o primeiro e o último sobrenome
+  const BRASIL = ['Alexsandro Vargas', 'Bruno Bastos', 'Eber Tanamati Handa', 'Jadson Demétrio Vidal', 'Joanson Almeida Amaro',
+    'Kauan Felipe Silva dos Santos', 'Lucas Zgoda Cordeiro Afonso', 'Luiz Augusto Pinheiro Filho', 'Mateus Knapik',
+    'Muryllo Oliveira de Paula', 'Pedro Henrique Gomes Wrublewski'];
+  D.forEach((s, i) => { if (s.sport === 'Vôlei de Quadra Masculino') D[i] = Object.assign({}, s, { sport: VOLEI, members: BRASIL }); });
   const cdi = D.findIndex(s => s.type === 'divider' && s.sub === 'Coletivas');
   if (cdi >= 0) D[cdi] = Object.assign({}, D[cdi], { list: D[cdi].list.flatMap(x => x === 'Fut-7 35+' ? [x, 'Futebol de Campo'] : x === 'Vôlei de Quadra Masculino' ? [VOLEI] : [x]) });
   const f35 = D.findIndex(s => s.type === 'team' && s.sport === 'Fut-7 35+');
   if (f35 >= 0) D.splice(f35 + 1, 0, FUTEBOL);
+
+  // 3a) ORDEM ALFABÉTICA das modalidades (para não privilegiar ninguém):
+  //     nos premiados (dentro de cada grupo: individuais/duplas e coletivas) e nas listas de modalidades
+  const ABC = (a, b) => a.localeCompare(b, 'pt', { sensitivity: 'base' });
+  const nomeOrdem = s => s.sport === 'Copa do Mundo Futebol' ? 'Futebol de Campo' : s.sport;
+  const divs = D.map((s, i) => s.type === 'divider' ? i : -1).filter(i => i >= 0);
+  divs.forEach((di, k) => {
+    const ini = di + 1, fim = k + 1 < divs.length ? divs[k + 1] : D.findIndex(s => s.type === 'final');
+    const bloco = D.slice(ini, fim).filter(s => s.sport);
+    if (bloco.length === fim - ini) D.splice(ini, bloco.length, ...bloco.slice().sort((a, b) => ABC(nomeOrdem(a), nomeOrdem(b))));
+    D[di] = Object.assign({}, D[di], { list: D[di].list.slice().sort(ABC) });
+  });
+  const ml = D.find(s => s.type === 'list' && s.variant === 'sports');
+  if (ml) ml.items = ml.items.slice().sort((a, b) => ABC(a[1], b[1]));
+
+  // 3b) premiados: sem "Campeã / Vice-campeã / 3º lugar" embaixo do nome — só a medalha 1º, 2º, 3º ao lado
+  //     (categorias como "Categoria Ouro" ou "Dupla Mista" continuam)
+  const RESULT = /campe|vice|lugar/i;
+  D.forEach((s, i) => {
+    if (s.cols) D[i] = s = Object.assign({}, s, { cols: s.cols.map(c => Object.assign({}, c, { rows: c.rows.map(r => [r[0], RESULT.test(r[1] || '') ? '' : r[1], r[2]]) })) });
+    if (s.people) D[i] = Object.assign({}, s, { people: s.people.map(p => Object.assign({}, p, { detail: RESULT.test(p.detail || '') ? '' : p.detail })) });
+  });
+  // 3c) Basquete 3x3: um único ícone de 1º e os três nomes do trio ao lado (feminino e masculino)
+  const bq = D.findIndex(s => s.sport === 'Basquete 3x3');
+  if (bq >= 0) D[bq] = Object.assign({}, D[bq], { cols: D[bq].cols.map(c => Object.assign({}, c, { rows: [[c.rows.map(r => r[0]).join('\n'), '', 1]] })) });
 
   const out = [];
   D.forEach(s => {
@@ -107,7 +166,7 @@
     }
     // Corrida: um slide para os 5 km e outro para os 10 km (masculino e feminino lado a lado, 1º ao 3º)
     if (s.type === 'race' && /corrida/i.test(s.sport)) {
-      const tit = (r, f) => r[2] === 1 ? (f ? 'Campeã' : 'Campeão') : r[2] === 2 ? (f ? 'Vice-campeã' : 'Vice-campeão') : '3º lugar';
+      const tit = () => ''; // sem "Campeã / Vice / 3º lugar": só a medalha com a colocação
       s.cols.forEach(c => out.push(Object.assign({}, s, { stage: c.title, cols: [
         { title: 'Feminino', rows: c.rows.filter(r => r[1] === 'Feminino').map(r => [r[0], tit(r, true), r[2]]) },
         { title: 'Masculino', rows: c.rows.filter(r => r[1] === 'Masculino').map(r => [r[0], tit(r, false), r[2]]) }

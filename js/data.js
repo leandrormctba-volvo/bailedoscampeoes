@@ -208,7 +208,7 @@ window.DECK = [
     members: ['Aline Bassani', 'Ana Harumi de Paula', 'Bruna Dias', 'Carolina Napoli', 'Daniel Fagundes (goleiro)',
       'Esther Santos', 'Evellyn Camargo', 'Ketilin de Paula', 'Nathalie Veiga', 'Margely dos Santos',
       'Rosana Gagliassi', 'Sara Veiga', 'Tayana dos Santos'] },
-  { type: 'team', sport: 'Fut-7 Livre', team: 'São Marino', img: F('futmasc'),
+  { type: 'team', sport: 'Fut-7 Livre', team: 'San Marino', img: F('futmasc'),
     members: ['André Teixeira', 'Andrei da Silva', 'Diogo dos Santos', 'Eric Ferreira', 'Fernando de Oliveira',
       'João Paulo Machado', 'Juari Lourenço Coelho', 'Junerson dos Santos', 'Cauê Ribeiro', 'Kawã Soares',
       'Lincoln Perpétuo', 'Lucas Góes', 'Nilton Ribeiro Júnior', 'Reginaldo Augusto', 'Guilherme Sostak'] },
