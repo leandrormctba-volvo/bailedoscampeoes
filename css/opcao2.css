@@ -365,6 +365,8 @@ html:not(.portrait) .sbox-t.long { font-size: 56px; }
   background: rgba(4,24,31,.45); border: 1px solid rgba(255,255,255,.18); transition: opacity .25s; pointer-events: auto; cursor: pointer; }
 /* área invisível no canto que, ao passar o mouse, mostra os controles */
 #hud .ctrls::before { content: ''; position: absolute; inset: -40px -20px -20px -40px; }
+/* os botões ficam por cima dessa área (senão o clique cai nela e nada acontece) */
+#hud .ctrls > * { position: relative; z-index: 1; }
 #hud:hover .ctrls, #hud:focus-within .ctrls, #hud.open .ctrls { opacity: 1; transform: none; pointer-events: auto; }
 #hud:hover::after, #hud.open::after { opacity: 0; }
 /* o ícone continua visível mesmo com o mouse parado (só bem discreto) */
