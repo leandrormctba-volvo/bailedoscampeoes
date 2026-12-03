@@ -9,7 +9,9 @@
    ========================================================= */
 (function () {
   const D = window.DECK;
-  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' ? 5 : n === 'futevolei' ? 3 : n === 'poker' ? 3 : n === 'futebol' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
+  // ?v=: força baixar a versão nova dos vídeos (aumentar quando um vídeo for refeito)
+  const VER = { vinheta: 2, compilado: 4, futevolei: 3, futebol: 3 };
+  const V = n => 'video/' + n + '.mp4?v=' + (VER[n] || 6);
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
 
   // premiados: box 3D com a modalidade no lugar da foto
@@ -23,7 +25,7 @@
 
   // 2) vídeo do slide 4 = compilado das modalidades
   const vi = D.findIndex(s => s.type === 'video');
-  if (vi >= 0) D[vi] = { type: 'vfile', src: V('compilado').replace('v=2','v=4'), poster: P('compilado'), title: 'O esporte movimentou a AV em 2026' };
+  if (vi >= 0) D[vi] = { type: 'vfile', src: V('compilado'), poster: P('compilado'), title: 'O esporte movimentou a AV em 2026' };
 
   // 2b) "O ano em números": texto das modalidades
   const nb = D.find(s => s.type === 'numbers');
@@ -62,7 +64,11 @@
   //    chave = nome do esporte no data.js (campo sport)
   const VIDEOS = {
     'Corrida Associação Volvo': 'corrida',
+    'Tênis de Campo': 'tenis',
+    'Tênis de Mesa': 'tenis-mesa',
     'Poker': 'poker',                   // fotos da pasta POKER
+    'Vôlei de Areia': 'volei-areia',
+    'Voleibol Masculino': 'voleibol',
     'Futevôlei': 'futevolei',
     'Truco': 'truco',
     'Xadrez': 'xadrez',
@@ -80,8 +86,11 @@
       'José Fernando Santos', 'Juari Lourenço Coelho', 'Junerson dos Santos', 'Luiz Augusto Pinheiro Filho', 'Nilton Ribeiro Júnior',
       'Rodrigo de Lima Santos', 'Rubenigue Soares', 'Thiago Oliveira da Cruz', 'Vander Augusto', 'Wellington Reis Vieira'] };
   // (o vídeo da Interempresas Fut-7 saiu da apresentação)
+  // "Vôlei de Quadra Masculino" passa a se chamar "Voleibol Masculino"
+  const VOLEI = 'Voleibol Masculino';
+  D.forEach((s, i) => { if (s.sport === 'Vôlei de Quadra Masculino') D[i] = Object.assign({}, s, { sport: VOLEI }); });
   const cdi = D.findIndex(s => s.type === 'divider' && s.sub === 'Coletivas');
-  if (cdi >= 0) D[cdi] = Object.assign({}, D[cdi], { list: D[cdi].list.flatMap(x => x === 'Fut-7 35+' ? [x, 'Futebol de Campo'] : [x]) });
+  if (cdi >= 0) D[cdi] = Object.assign({}, D[cdi], { list: D[cdi].list.flatMap(x => x === 'Fut-7 35+' ? [x, 'Futebol de Campo'] : x === 'Vôlei de Quadra Masculino' ? [VOLEI] : [x]) });
   const f35 = D.findIndex(s => s.type === 'team' && s.sport === 'Fut-7 35+');
   if (f35 >= 0) D.splice(f35 + 1, 0, FUTEBOL);
 
