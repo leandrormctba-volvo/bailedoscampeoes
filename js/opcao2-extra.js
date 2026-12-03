@@ -9,7 +9,7 @@
    ========================================================= */
 (function () {
   const D = window.DECK;
-  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' ? 5 : n === 'futevolei' ? 3 : n === 'poker' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
+  const V = n => 'video/' + n + '.mp4?v=' + (n === 'corrida' ? 5 : n === 'futevolei' ? 3 : n === 'poker' ? 3 : n === 'futebol' ? 3 : 2); // ?v=2: força baixar a versão nova dos vídeos
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
 
   // premiados: box 3D com a modalidade no lugar da foto
@@ -79,10 +79,7 @@
       'Eduardo Oliveira Xavier', 'Fernando Cirilo da Silva', 'Guilherme Sostak', 'Guilherme Vieira Leal', 'Jhonatas Rinaldi de Moraes',
       'José Fernando Santos', 'Juari Lourenço Coelho', 'Junerson dos Santos', 'Luiz Augusto Pinheiro Filho', 'Nilton Ribeiro Júnior',
       'Rodrigo de Lima Santos', 'Rubenigue Soares', 'Thiago Oliveira da Cruz', 'Vander Augusto', 'Wellington Reis Vieira'] };
-  // vídeos que ainda não têm slide de premiados: entram logo depois do Futebol
-  const EXTRAS_DEPOIS_DO_FUT7 = [
-    ['fut7-interempresas', 'Interempresas Fut-7']
-  ];
+  // (o vídeo da Interempresas Fut-7 saiu da apresentação)
   const cdi = D.findIndex(s => s.type === 'divider' && s.sub === 'Coletivas');
   if (cdi >= 0) D[cdi] = Object.assign({}, D[cdi], { list: D[cdi].list.flatMap(x => x === 'Fut-7 35+' ? [x, 'Futebol de Campo'] : [x]) });
   const f35 = D.findIndex(s => s.type === 'team' && s.sport === 'Fut-7 35+');
@@ -105,8 +102,6 @@
         { title: 'Masculino', rows: c.rows.filter(r => r[1] === 'Masculino').map(r => [r[0], tit(r, false), r[2]]) }
       ] })));
     } else out.push(s);
-    if (s === FUTEBOL || (s.type === 'team' && s.sport === 'Copa do Mundo Futebol'))
-      EXTRAS_DEPOIS_DO_FUT7.forEach(([f, t]) => out.push({ type: 'vfile', src: V(f), poster: P(f), title: t }));
   });
 
   // 4) nomes: só o primeiro e o último nome em toda a apresentação
