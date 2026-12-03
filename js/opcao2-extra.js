@@ -13,6 +13,8 @@
   const VER = { vinheta: 2, compilado: 4, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7 };
   const V = n => 'video/' + n + '.mp4?v=' + (VER[n] || 6);
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
+  // versão leve para celular (pasta video/m: 1280x720, formato aceito por qualquer celular)
+  const VM = n => 'video/m/' + n + '.mp4?v=1';
 
   // premiados: box 3D com a modalidade no lugar da foto
   window.O2_SPORTBOX = true;
@@ -132,6 +134,8 @@
     if (s.people) s.people = s.people.map(p => Object.assign({}, p, { name: curto(p.name) }));
     if (s.members) s.members = s.members.map(curto);
   });
+  // todo vídeo ganha a versão leve para celular
+  out.forEach(s => { const m = s.type === 'vfile' && s.src.match(/^video\/([\w-]+)\.mp4/); if (m) s.srcm = VM(m[1]); });
   window.DECK = out;
 })();
 

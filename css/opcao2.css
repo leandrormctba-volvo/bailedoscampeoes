@@ -394,3 +394,50 @@ html:not(.portrait) .sbox-t.long { font-size: 56px; }
 
 /* lista de modalidades das aberturas: nome comprido quebra a linha em vez de sair da caixa */
 .t-divider .mlist span { white-space: normal; font-size: 54px; line-height: 1.1; }
+
+/* ============ CELULAR / TABLET (toque): menos animação contínua ============
+   O celular fecha a página quando falta memória. Animações que nunca param (anéis e raios girando,
+   brilhos piscando, fundo em movimento) obrigam o aparelho a redesenhar camadas grandes o tempo todo.
+   No toque: cada animação roda uma vez só, e as giratórias grandes ficam paradas. */
+@media (pointer: coarse) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; }
+  body::after, .orbit, .ring, .rays, .flare { animation: none !important; }
+}
+/* ============ VÍDEOS NO CELULAR EM PÉ ============
+   O vídeo é deitado (16:9): em volta dele, a capa do próprio vídeo desfocada (em vez de preto)
+   e, acima, o nome da modalidade em letra grande. */
+.vbg, .vtit { display: none; }
+.portrait .t-vfile .vbg { display: block; position: absolute; inset: -80px; z-index: 0;
+  background-position: center; background-size: cover; filter: blur(36px) brightness(.42) saturate(1.2); }
+.portrait .t-vfile .vfull { z-index: 1; background: transparent; }
+.portrait .t-vfile .vtit { display: block; position: absolute; left: 64px; right: 64px; bottom: calc(50% + 350px); z-index: 2;
+  text-align: center; font-family: var(--title); font-size: 104px; line-height: 1.02; color: #fff; text-transform: uppercase; }
+.portrait .t-vfile .vtit small { display: block; margin: 0 auto 26px; width: max-content; padding: 8px 22px; border-radius: 6px;
+  font-family: var(--font); font-weight: 800; font-size: 30px; letter-spacing: .22em; color: #0b0d12; background: var(--gold); }
+.portrait .t-vfile .vtit::after { content: ''; display: block; width: 140px; height: 8px; margin: 30px auto 0; background: var(--gold); transform: skewX(-25deg); }
+.portrait .vlabel { display: none !important; } /* no celular em pé o título grande (vtit) já mostra o nome */
+
+/* ============ CELULAR EM PÉ: letras maiores e melhor uso da altura ============
+   (o palco do celular tem 1080 de largura; no aparelho ele fica ~3x menor, então tudo precisa ser bem maior) */
+/* premiados: Feminino em cima, Masculino embaixo, nomes grandes */
+html.portrait .race.sbl .racecols { grid-template-columns: 1fr !important; gap: 44px; }
+html.portrait .race.sbl .racecol h3 { font-size: 56px; margin-bottom: 14px; }
+html.portrait .race.sbl .racecols .runner { padding: 16px 26px; gap: 24px; margin-bottom: 14px; }
+html.portrait .race.sbl .racecols .runner b { font-size: 46px !important; line-height: 1.12; }
+html.portrait .race.sbl .racecols .runner span span { font-size: 28px !important; }
+html.portrait .race.sbl .racecols .runner .md { width: 78px !important; height: 78px !important; font-size: 28px !important; }
+html.portrait .race.sbl .racecols.many .runner b { font-size: 38px !important; }
+html.portrait .sb .sbox { height: 380px; }
+/* equipes: nomes dos jogadores maiores */
+html.portrait .sbteam .teamlbl { font-size: 34px; }
+html.portrait .sbteam .members { gap: 16px; }
+html.portrait .sbteam .members span { font-size: 38px; padding: 12px 24px; }
+html.portrait .sbteam .members.many span { font-size: 33px; padding: 10px 20px; }
+/* números do ano */
+html.portrait .stat .l { font-size: 34px; }
+html.portrait .stat small, html.portrait .stat .s { font-size: 24px; }
+/* listas: Modalidades, Atividades, Novidades */
+html.portrait .items.sportsgrid.g3 .item { min-height: 120px; }
+html.portrait .items.sportsgrid.g3 .item .t { font-size: 32px; }
+html.portrait .items.dense .item .t { font-size: 40px; }
+html.portrait .items.dense .item { min-height: 150px; }

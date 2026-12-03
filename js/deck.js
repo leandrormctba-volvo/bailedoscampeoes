@@ -184,7 +184,11 @@
     image: s => `<img class="fullimg" src="${s.img}" alt="${esc(s.alt || '')}">`,
 
     // vídeo (arquivo) ocupando a tela toda; toca sozinho ao entrar no slide
-    vfile: s => `<video class="vfull" ${LITE ? 'data-src' : 'src'}="${s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline${s.hold ? ' loop' : ''} title="${esc(s.title || '')}"></video>
+    // celular (modo leve): usa a versão leve do vídeo (srcm, 1280x720), se existir
+    // vbg / vtit: só aparecem no celular em pé (fundo desfocado em volta do vídeo deitado + título grande acima)
+    vfile: s => `${s.poster ? `<div class="vbg" style="background-image:url('${s.poster}')"></div>` : ''}
+      ${s.hold ? '' : `<div class="vtit"><small>Vídeo</small>${esc(s.title || '')}</div>`}
+      <video class="vfull" ${LITE ? 'data-src' : 'src'}="${LITE && s.srcm ? s.srcm : s.src}"${s.poster ? ` poster="${s.poster}"` : ''} preload="none" playsinline${s.hold ? ' loop' : ''} title="${esc(s.title || '')}"></video>
       ${s.hold ? '' : `<div class="vlabel"><i>▶</i>Vídeo · ${esc(s.title || '')}</div>`}
       ${s.hold ? '<div class="vhold"></div>' : '<button class="vpause" data-vpause type="button" title="Pausar / continuar o vídeo (tecla K)"><i>❚❚</i><span>Pausar</span></button>'}`,
 
@@ -326,8 +330,16 @@
     else { SW = 1920; SH = 1080; }
     stage.style.width = SW + 'px'; stage.style.height = SH + 'px';
     const k = Math.min(innerWidth / SW, innerHeight / SH);
-    stage.style.transform = `translate(-50%, -50%) scale(${k})`;
-    stage.style.transformOrigin = 'center center';
+    if (LITE && 'zoom' in stage.style) {
+      // celular: "zoom" em vez de "scale". Com scale, o iPhone desenha o palco no tamanho cheio
+      // (1080 x 2340, vezes 3 da tela) e a memória estoura — a página fecha e recomeça.
+      // Com zoom, ele desenha já no tamanho da tela. O #viewport (grade) centraliza o palco.
+      stage.style.position = 'relative'; stage.style.left = stage.style.top = '0';
+      stage.style.transform = 'none'; stage.style.zoom = k;
+    } else {
+      stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+      stage.style.transformOrigin = 'center center';
+    }
     document.documentElement.style.setProperty('--k', k); // tamanho do logo do rodapé acompanha a tela
   }
   addEventListener('resize', fit); fit();
@@ -420,7 +432,8 @@
   // ao sair: pausa. O próximo vídeo já vai sendo carregado.
   const files = [...document.querySelectorAll('video.vfull')];
   // vídeo terminou (modo automático) → próximo slide; vale também para vídeos montados depois (modo leve)
-  host.addEventListener('ended', e => { if (auto && e.target.matches('video.vfull') && slides[cur].contains(e.target)) next(); }, true);
+  // vídeo terminou → passa sozinho para o próximo slide (sempre, mesmo sem o modo "Auto")
+  host.addEventListener('ended', e => { if (e.target.matches('video.vfull') && slides[cur].contains(e.target)) next(); }, true);
   // baixa todos os vídeos em segundo plano, um por vez e na ordem da apresentação,
   // para que estejam inteiros no computador quando chegar a vez de cada um (sem travar)
   let baixando = null; // download em segundo plano em andamento (para poder interromper)
