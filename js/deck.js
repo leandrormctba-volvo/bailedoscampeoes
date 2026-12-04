@@ -27,7 +27,7 @@
   // destaques de um slide (s.spot): a cada "próximo", um item vem para a frente com foto(s); "anterior" volta
   const SPOTS = s => s.spot ? s.spot.map((p, i) => `
       <div class="spot" data-i="${i}"><div class="spotcard${p.fotos && p.fotos.length ? '' : ' semfoto'}">
-        <div class="spotph">${p.fotos && p.fotos.length ? p.fotos.map(f => `<div style="background-image:url('${f.src}');background-position:${f.pos || 'center'}">${f.label ? `<b>${esc(f.label)}</b>` : ''}</div>`).join('')
+        <div class="spotph${p.fotos && p.fotos.length === 3 ? ' n3' : ''}">${p.fotos && p.fotos.length ? p.fotos.map(f => `<div style="background-image:url('${f.src}');background-position:${f.pos || 'center'}">${f.label ? `<b>${esc(f.label)}</b>` : ''}</div>`).join('')
           : `<div class="vazio">${p.icon ? `<span>${p.icon}</span>` : ''}<em>Em breve</em></div>`}</div>
         <div class="spottx"><small>O que vem por aí</small><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}</div>
       </div></div>`).join('') : '';

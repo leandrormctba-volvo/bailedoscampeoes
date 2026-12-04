@@ -73,7 +73,7 @@
     ['img/proximos/cosplay.jpg', 'Evento Cosplay'],
     ['img/proximos/reveillon.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
     ['img/proximos/excursoes.jpg', 'Excursões Internacionais', 'Machu Picchu e Bariloche']
-  ], credit: 'Fotos ilustrativas (Wikimedia Commons): Christopher Brown, CC BY 2.0 · Leandro Neumann Ciuffo, CC BY 2.0 · Diego Delso, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0',
+  ], credit: 'Fotos ilustrativas (Wikimedia Commons): Rose Abrams, CC BY 4.0 · Leandro Neumann Ciuffo, CC BY 2.0 · Diego Delso, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0 · Hiroki Ogawa, CC BY 3.0 · davidw, CC BY 2.0',
     // destaques: a cada "próximo" (seta, clique ou botão), um item vem para a frente com a foto; "anterior" volta.
     // Sem foto ainda (academia, escritório): aparece "Em breve" — para pôr a foto, use fotos: [{ src: 'img/proximos/academia.jpg' }]
     spot: [
@@ -81,10 +81,15 @@
       { t: 'Novo Escritório AV' },
       { t: 'Evento Cosplay', fotos: [{ src: 'img/proximos/cosplay.jpg' }] },
       { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon.jpg' }] },
-      // excursoes.jpg tem as duas fotos lado a lado: Machu Picchu à esquerda, Bariloche à direita
-      { t: 'Excursões Internacionais', s: 'Machu Picchu e Bariloche', fotos: [
-        { src: 'img/proximos/excursoes.jpg', pos: '0% 50%', label: 'Machu Picchu' },
-        { src: 'img/proximos/excursoes.jpg', pos: '100% 50%', label: 'Bariloche' } ] }
+      // excursões: um destaque para cada destino, com 3 fotos (a primeira grande à esquerda)
+      { t: 'Excursão Machu Picchu', s: 'Peru', fotos: [
+        { src: 'img/proximos/machu-picchu-1.jpg', pos: '45% 50%' },
+        { src: 'img/proximos/machu-picchu-2.jpg' },
+        { src: 'img/proximos/machu-picchu-3.jpg' } ] },
+      { t: 'Excursão Bariloche', s: 'Argentina', fotos: [
+        { src: 'img/proximos/bariloche-1.jpg', pos: '40% 50%' },
+        { src: 'img/proximos/bariloche-2.jpg' },
+        { src: 'img/proximos/bariloche-3.jpg', pos: '50% 75%' } ] }
     ] });
 
   // 2e) slide de ligação entre "Nosso time" e a premiação

@@ -1,5 +1,10 @@
-﻿Fotos do slide "O que vem por aí" (Wikimedia Commons, uso livre com crédito)
-excursoes.jpg (esquerda) — Machu Picchu, Perú, 2015-07-30, DD 47 — Diego Delso — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG
-excursoes.jpg (direita) — Llao Llao Peninsula (Bariloche) — Fernando — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Llao_Llao_Peninsula.jpg
-cosplay.jpg — Comic Con 2013 - DC cosplayers — Christopher Brown — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Comic_Con_2013_-_DC_cosplayers_(9335992610).jpg
+Fotos do slide "O que vem por aí" (Wikimedia Commons, uso livre com crédito)
+cosplay.jpg — DashCon 2 Ro - Preparing for group photo — Rose Abrams — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:DashCon_2_Ro_-_Preparing_for_group_photo.jpg
 reveillon.jpg — Fireworks (Réveillon Rio 2013) — Leandro Neumann Ciuffo — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Fireworks_(8333336004).jpg
+machu-picchu-1.jpg — Machu Picchu, Perú, 2015-07-30, DD 37 — Diego Delso — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_37.jpg
+machu-picchu-2.jpg — Machu Picchu, Perú, 2015-07-30, DD 47 — Diego Delso — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG
+machu-picchu-3.jpg — Machu Picchu, Perú, 2015-07-30, DD 60 — Diego Delso — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_60.JPG
+bariloche-1.jpg — Llao Llao Peninsula — Fernando — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Llao_Llao_Peninsula.jpg
+bariloche-2.jpg — Cerro Campanario Bariloche Argentina - panoramio — Hiroki Ogawa — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Cerro_Campanario_Bariloche_Argentina_-_panoramio.jpg
+bariloche-3.jpg — Hotel Llao Llao, Bariloche — davidw — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Hotel_Llao_Llao,_Bariloche.jpg
+excursoes.jpg (miniatura da lista) — junção de machu-picchu-2.jpg (esquerda) e bariloche-1.jpg (direita)

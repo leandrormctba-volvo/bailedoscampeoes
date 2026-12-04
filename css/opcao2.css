@@ -481,6 +481,9 @@ html.portrait .items.dense .item .d { font-size: 30px; line-height: 1.3; } /* fr
 .spot.on .spotcard { transform: none; }
 .spotph { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: #000; }
 .spotph > div { position: relative; background-size: cover; background-repeat: no-repeat; }
+/* 3 fotos: uma grande à esquerda e duas menores empilhadas à direita */
+.spotph.n3 { grid-auto-flow: row; grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr 1fr; }
+.spotph.n3 > div:first-child { grid-row: span 2; }
 .spotph b { position: absolute; left: 22px; bottom: 22px; padding: 10px 22px; border-radius: 6px; background: var(--gold); color: #0b0d12;
   font-family: var(--title); font-weight: 400; font-size: 40px; letter-spacing: .02em; text-transform: uppercase; }
 .spotph .vazio { display: grid; place-items: center; align-content: center; gap: 20px; background: radial-gradient(circle at 50% 40%, #145566, #062630); }
