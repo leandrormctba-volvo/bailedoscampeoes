@@ -161,7 +161,7 @@ window.DECK = [
 
   { type: 'champs', group: 'Duplas', sport: 'Futevôlei', photo: F('futevolei'),
     people: [
-      { name: 'Ander Correia', detail: 'Categoria Ouro', place: 1 },
+      { name: 'Ander Correia\nKaue Teixeira', detail: 'Categoria Ouro', place: 1 },
       { name: 'Reinaldo Stocki\nDanniel Braga', detail: 'Categoria Prata', place: 1 },
       { name: 'Bruna Dias Costa\nCleverton Skrypietz', detail: 'Dupla Mista', place: 1 } ] },
 
