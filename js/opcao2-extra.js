@@ -114,10 +114,10 @@
     'Fut-7 35+': 'fut7-35',             // antigo "Master", com os textos trocados para 35+
     'Copa do Mundo Futebol': 'futebol'  // futebol de campo (fotos do Drive)
   };
-  // Copa do Mundo Futebol (futebol de campo): vídeo + slide com os participantes, logo depois do Fut-7 35+
-  const FUTEBOL = { type: 'team', sport: 'Copa do Mundo Futebol', team: '', label: 'Participantes', boxk: 'Temporada 2026',
+  // Copa do Mundo Futebol (futebol de campo): vídeo + slide da equipe campeã (Alemanha), logo depois do Fut-7 35+
+  const FUTEBOL = { type: 'team', sport: 'Copa do Mundo Futebol', team: 'Alemanha',
     img: 'img/videos/futebol.jpg',
-    members: ['André Luis Teixeira', 'Adriano Ribeiro', 'Aguinaldo Andrioli Júnior', 'Ander Correia', 'Cauê Teixeira', 'Clemilson Macedo de Assis',
+    members: ['André Luis Teixeira', 'Adriano Ribeiro', 'Aguinaldo Andrioli Júnior', 'Ander Correia', 'Kaue Teixeira', 'Clemilson Macedo de Assis',
       'Eduardo Oliveira Xavier', 'Fernando Cirilo da Silva', 'Guilherme Sostak', 'Guilherme Vieira Leal', 'Jhonatas Rinaldi de Moraes',
       'José Fernando Santos', 'Juari Lourenço Coelho', 'Junerson dos Santos', 'Luiz Augusto Pinheiro Filho', 'Nilton Ribeiro Júnior',
       'Rodrigo de Lima Santos', 'Rubenigue Soares', 'Thiago Oliveira da Cruz', 'Vander Augusto', 'Wellington Reis Vieira'] };
