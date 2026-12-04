@@ -95,6 +95,10 @@
   // 2e) slide de ligação entre "Nosso time" e a premiação
   const ti = D.findIndex(s => s.type === 'photo');
   if (ti >= 0) D.splice(ti + 1, 0, { type: 'bridge', kicker: 'Agora chegou', title: 'O momento mais esperado', sub: 'A premiação dos atletas!' });
+  // 2f) logo depois: nuvem de fotos dos atletas de 2026 (lista em js/atletas.js, fotos em img/atletas/)
+  const FA = window.O2_FOTOS_ATLETAS || [];
+  if (ti >= 0 && FA.length) D.splice(ti + 2, 0, { type: 'pcloud', kicker: 'Temporada 2026', title: 'Nossos atletas', fotos: FA,
+    line: 'Obrigado a todos que fizeram o esporte da AV acontecer em 2026!' });
 
   // 3) vídeo de cada modalidade antes dos premiados
   //    chave = nome do esporte no data.js (campo sport)

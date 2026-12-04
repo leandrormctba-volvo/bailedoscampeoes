@@ -172,6 +172,14 @@
         <div class="cloudfoot rv" ${d(6)}><span>Foram realizadas</span> <b class="goldtext">${esc(s.big)}</b> <span>${esc(s.line)}</span></div>
       </div>`,
 
+    // nuvem de fotos dos atletas (as fotos são espalhadas por layoutFotos quando o slide abre)
+    pcloud: s => `
+      <div class="cloudslide">
+        ${K(s.kicker)}<div class="h2 rv" ${d(1)}>${esc(s.title)}</div>
+        <div class="pcloud" data-fotos="${esc(JSON.stringify(s.fotos))}"></div>
+        ${s.line ? `<div class="cloudfoot rv" ${d(6)}><span>${esc(s.line)}</span></div>` : ''}
+      </div>`,
+
     video: s => `
       <div class="videoslide big">
         <div class="vmain big rv" ${d(1)} data-yt="${(s.youtube && s.youtube[0] && s.youtube[0].id) || 'anim'}"><div class="ytbox"><div id="ytplayer"></div></div><div class="player paused" id="player" hidden></div></div>
@@ -445,7 +453,29 @@
       if (ok) { el.innerHTML = out.join(''); return; }
     }
   }
-  const cloudsNow = () => { if (cur >= 0) slides[cur].querySelectorAll('.cloud').forEach(c => cloudReady.then(() => layoutCloud(c))); };
+  // nuvem de fotos: espalha as fotos numa grade com sobra (umas por cima das outras), cada uma um pouco girada;
+  // uma de cada vez vem do fundo para a frente e fica; em ~18 s todas estão na tela
+  function layoutFotos(el) {
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H || el.dataset.k === W + 'x' + H) return;
+    el.dataset.k = W + 'x' + H;
+    const fotos = JSON.parse(el.dataset.fotos), n = fotos.length;
+    const cols = Math.max(1, Math.round(Math.sqrt(n * W / H * 0.75))), rows = Math.ceil(n / cols);
+    const cw = W / cols, ch = H / rows;
+    const fw = Math.min(cw * 1.3, ch * 1.3 * 4 / 3), fh = fw * 3 / 4;   // fotos 4:3, maiores que a célula (sobrepõem)
+    const rnd = k => { const x = Math.sin(k * 99.13 + 7.7) * 43758.5453; return x - Math.floor(x); };
+    const ordem = fotos.map((_, i) => i).sort((a, b) => rnd(a + 500) - rnd(b + 500));
+    const vez = []; ordem.forEach((i, j) => { vez[i] = j; });
+    el.innerHTML = fotos.map((f, i) => {
+      const c = i % cols, r = Math.floor(i / cols);
+      const x = Math.max(0, Math.min(W - fw, (c + 0.5) * cw - fw / 2 + (rnd(i) - 0.5) * cw * 0.35));
+      const y = Math.max(0, Math.min(H - fh, (r + 0.5) * ch - fh / 2 + (rnd(i + 99) - 0.5) * ch * 0.35));
+      const rot = ((rnd(i + 199) - 0.5) * 14).toFixed(1);
+      const dl = (0.4 + vez[i] * 16 / Math.max(1, n - 1)).toFixed(2);
+      return `<span style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${fw.toFixed(0)}px;height:${fh.toFixed(0)}px;transform:rotate(${rot}deg);z-index:${vez[i] + 1}"><i style="--dl:${dl}s;background-image:url('${f}')"></i></span>`;
+    }).join('');
+  }
+  const cloudsNow = () => { if (cur >= 0) { slides[cur].querySelectorAll('.cloud').forEach(c => cloudReady.then(() => layoutCloud(c))); slides[cur].querySelectorAll('.pcloud').forEach(layoutFotos); } };
   addEventListener('resize', () => setTimeout(cloudsNow, 50));
   // se uma fonte terminar de carregar depois, refaz a nuvem com as medidas certas
   if (document.fonts) document.fonts.addEventListener('loadingdone', () => { document.querySelectorAll('.cloud').forEach(c => { c.dataset.k = ''; }); cloudsNow(); });
@@ -501,7 +531,7 @@
     if (!auto) return;
     const type = slides[cur].dataset.type;
     if (type === 'video' || type === 'vfile') return; // avança quando o vídeo terminar
-    const ms = { cover: 7000, numbers: 9000, list: 10000, champs: 9000, race: 12000, team: 8000, divider: 5000, photo: 7000, cloud: 24000, final: 0 }[type] ?? 8000;
+    const ms = { cover: 7000, numbers: 9000, list: 10000, champs: 9000, race: 12000, team: 8000, divider: 5000, photo: 7000, cloud: 24000, pcloud: 24000, final: 0 }[type] ?? 8000;
     if (ms && cur < slides.length - 1) autoT = setTimeout(next, ms);
   }
   if (video) video.onEnd = () => { if (auto) next(); };
