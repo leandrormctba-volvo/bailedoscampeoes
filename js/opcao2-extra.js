@@ -43,7 +43,7 @@
     // "Atividades" vira uma NUVEM DE PALAVRAS com as atividades realizadas em 2026
     // (fonte: planilha "Kanban calendário" / projeto calendar — 98 atividades realizadas até 30/11/2026).
     // [nome, peso 1–5]: o peso dá o tamanho da palavra (quantas vezes aconteceu / tamanho do evento)
-    D[ai] = { type: 'cloud', title: 'Atividades 2026', big: 'mais de 95', line: 'atividades pela Associação Volvo em 2026',
+    D[ai] = { type: 'cloud', title: 'Atividades 2026', big: 'mais de 95', line: 'atividades pela AV em 2026',
       words: [
         ['Torneio de Poker', 5], ['Torneio de Truco', 5], ['Arraiá da AV', 5], ['Festa das Crianças', 5], ['Colônia de Férias', 5],
         ['Cozinha Fácil', 4], ['Circuito das Estações', 4], ['Corrida AV', 4], ['Jogos do Brasil na Copa', 4], ['Copa AV de Fut 7', 4],
@@ -58,9 +58,9 @@
     // Novidades: cada uma com uma frase curta explicando por que ela é especial
     const novSlide = { type: 'list', variant: 'dense', title: 'Novidades', items: [
       ['', 'Halloween Kids', '110 participantes'],
-      ['', 'Ginástica Rítmica', 'Novidade em 2026', 'Uma tendência: a procura apareceu nas aulas de balé e virou atividade própria'],
+      ['', 'Ginástica Rítmica', 'Novidade em 2026', 'Uma tendência: a procura apareceu nas aulas de ballet e virou atividade própria'],
       ['', 'Fut-7 Feminino', 'Novidade em 2026', 'Depois de muito tempo, a AV voltou a ter uma competição própria de futebol feminino'],
-      ['', 'Tênis de Mesa adulto e infanto‑juvenil', 'Novidade em 2026', 'Uma demanda que veio da Viking virou modalidade da AV em 2026 e continua em 2027']
+      ['', 'Tênis de Mesa adulto e infanto‑juvenil', 'Novidade em 2026', 'Uma demanda que veio da Oliviking virou modalidade da AV em 2026 e vai continuar em 2027']
     ] };
     if (mi >= 0) D[mi] = novSlide; else D.splice(ai + 1, 0, novSlide);
   }
@@ -68,17 +68,17 @@
   // 2d) "Próximos passos" vira "O que vem por aí"
   const pi = D.findIndex(s => s.type === 'list' && s.title === 'Próximos passos');
   if (pi >= 0) D[pi] = Object.assign({}, D[pi], { title: 'O que vem por aí', items: [
-    ['?', 'Nova Academia'],
-    ['?', 'Novo Escritório AV'],
+    ['img/proximos/academia-1.jpg', 'Nova Academia'],
+    ['img/proximos/escritorio-1.jpg', 'Novo Escritório AV'],
     ['img/proximos/cosplay.jpg', 'Evento Cosplay'],
     ['img/proximos/reveillon.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
     ['img/proximos/excursoes.jpg', 'Excursões Internacionais', 'Machu Picchu e Bariloche']
   ], credit: 'Fotos ilustrativas (Wikimedia Commons): Rose Abrams, CC BY 4.0 · Leandro Neumann Ciuffo, CC BY 2.0 · Diego Delso, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0 · Hiroki Ogawa, CC BY 3.0 · davidw, CC BY 2.0',
     // destaques: a cada "próximo" (seta, clique ou botão), um item vem para a frente com a foto; "anterior" volta.
-    // Sem foto ainda (academia, escritório): aparece "Em breve" — para pôr a foto, use fotos: [{ src: 'img/proximos/academia.jpg' }]
+    // Sem foto: aparece "Em breve". Academia e escritório: imagens do projeto (2 fotos largas, uma em cima da outra)
     spot: [
-      { t: 'Nova Academia' },
-      { t: 'Novo Escritório AV' },
+      { t: 'Nova Academia', fotos: [{ src: 'img/proximos/academia-1.jpg' }, { src: 'img/proximos/academia-2.jpg' }] },
+      { t: 'Novo Escritório AV', fotos: [{ src: 'img/proximos/escritorio-1.jpg' }, { src: 'img/proximos/escritorio-2.jpg' }] },
       { t: 'Evento Cosplay', fotos: [{ src: 'img/proximos/cosplay.jpg' }] },
       { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon.jpg' }] },
       // excursões: um destaque para cada destino, com 3 fotos (a primeira grande à esquerda)

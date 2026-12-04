@@ -27,7 +27,7 @@
   // destaques de um slide (s.spot): a cada "próximo", um item vem para a frente com foto(s); "anterior" volta
   const SPOTS = s => s.spot ? s.spot.map((p, i) => `
       <div class="spot" data-i="${i}"><div class="spotcard${p.fotos && p.fotos.length ? '' : ' semfoto'}">
-        <div class="spotph${p.fotos && p.fotos.length === 3 ? ' n3' : ''}">${p.fotos && p.fotos.length ? p.fotos.map(f => `<div style="background-image:url('${f.src}');background-position:${f.pos || 'center'}">${f.label ? `<b>${esc(f.label)}</b>` : ''}</div>`).join('')
+        <div class="spotph${p.fotos && p.fotos.length === 3 ? ' n3' : p.fotos && p.fotos.length === 2 ? ' n2' : ''}">${p.fotos && p.fotos.length ? p.fotos.map(f => `<div style="background-image:url('${f.src}');background-position:${f.pos || 'center'}">${f.label ? `<b>${esc(f.label)}</b>` : ''}</div>`).join('')
           : `<div class="vazio">${p.icon ? `<span>${p.icon}</span>` : ''}<em>Em breve</em></div>`}</div>
         <div class="spottx"><small>O que vem por aí</small><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}</div>
       </div></div>`).join('') : '';
@@ -419,6 +419,10 @@
     const PAD = 10, cx = W / 2, cy = H / 2, ar = W / H;
     const tam = w => 30 + (w - 1) * 11;
     // tamanho inicial: as palavras ocupando ~50% da área (depois vai diminuindo até caber)
+    // ordem de chegada misturada (grandes e pequenas alternando); todas chegam em até ~18 s
+    const ordem = words.map((_, i) => i).sort((a, b) => ((a * 37) % 101) - ((b * 37) % 101));
+    const vez = []; ordem.forEach((i, j) => { vez[i] = j; });
+    const atraso = i => (0.6 + vez[i] * 15.5 / Math.max(1, words.length - 1)).toFixed(2);
     let area1 = 0;
     words.forEach(([, w], i) => { area1 += (med[i][0] * tam(w) + PAD) * (med[i][1] * tam(w) + PAD); });
     for (let scale = Math.sqrt(W * H * 0.5 / area1); scale > 0.2; scale *= 0.95) {
@@ -436,7 +440,7 @@
           if (boxes.every(b => x + tw + PAD < b.x || b.x + b.w + PAD < x || y + th + PAD < b.y || b.y + b.h + PAD < y)) placed = { x, y, w: tw, h: th };
         }
         if (!placed) ok = false;
-        else { boxes.push(placed); out.push(`<span style="left:${placed.x.toFixed(0)}px;top:${placed.y.toFixed(0)}px;font-size:${fs}px;color:${COR[w]};--d:${(0.25 + i * 0.035).toFixed(2)}s;--dl:-${(((i * 37) % 100) / 100 * 11).toFixed(2)}s">${esc(t)}</span>`); }
+        else { boxes.push(placed); out.push(`<span style="left:${placed.x.toFixed(0)}px;top:${placed.y.toFixed(0)}px;font-size:${fs}px;color:${COR[w]};--dl:${atraso(i)}s">${esc(t)}</span>`); }
       }
       if (ok) { el.innerHTML = out.join(''); return; }
     }
@@ -497,7 +501,7 @@
     if (!auto) return;
     const type = slides[cur].dataset.type;
     if (type === 'video' || type === 'vfile') return; // avança quando o vídeo terminar
-    const ms = { cover: 7000, numbers: 9000, list: 10000, champs: 9000, race: 12000, team: 8000, divider: 5000, photo: 7000, final: 0 }[type] ?? 8000;
+    const ms = { cover: 7000, numbers: 9000, list: 10000, champs: 9000, race: 12000, team: 8000, divider: 5000, photo: 7000, cloud: 24000, final: 0 }[type] ?? 8000;
     if (ms && cur < slides.length - 1) autoT = setTimeout(next, ms);
   }
   if (video) video.onEnd = () => { if (auto) next(); };
