@@ -459,7 +459,7 @@ html.portrait .items.dense .item { min-height: 150px; }
 /* nuvem de fotos dos atletas: cada foto vem do fundo para a frente e fica */
 .pcloud { position: relative; flex: 1; min-height: 0; margin: 18px 0 14px; perspective: 1100px; }
 .pcloud span { position: absolute; transform-style: preserve-3d; }
-.pcloud i { position: absolute; inset: 0; background: #0b0d12 center / cover no-repeat; border: 6px solid #fff; border-radius: 4px;
+.pcloud i { position: absolute; inset: 0; background: #0b0d12 50% 20% / cover no-repeat; border: 6px solid #fff; border-radius: 4px;
   box-shadow: 0 14px 34px rgba(0,0,0,.5); opacity: 0; }
 .slide.active .pcloud i { animation: cloudFly 2.2s cubic-bezier(.15,.7,.25,1) both; animation-delay: var(--dl, 0s); }
 .still .pcloud i { opacity: 1; animation: none !important; }

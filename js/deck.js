@@ -460,14 +460,15 @@
     if (!W || !H || el.dataset.k === W + 'x' + H) return;
     el.dataset.k = W + 'x' + H;
     const fotos = JSON.parse(el.dataset.fotos), n = fotos.length;
-    const cols = Math.max(1, Math.round(Math.sqrt(n * W / H * 0.75))), rows = Math.ceil(n / cols);
-    const cw = W / cols, ch = H / rows;
-    const fw = Math.min(cw * 1.3, ch * 1.3 * 4 / 3), fh = fw * 3 / 4;   // fotos 4:3, maiores que a célula (sobrepõem)
+    const AR = 3 / 4;   // quadros em pé (3:4): quase todas as fotos dos atletas são verticais
+    const cols = Math.max(1, Math.round(Math.sqrt(n * W / H / AR))), rows = Math.ceil(n / cols);
+    const cw = W / cols, ch = H / rows, cel = cols * rows;
+    const fw = Math.min(cw * 1.3, ch * 1.3 * AR), fh = fw / AR;   // maiores que a célula (umas sobre as outras)
     const rnd = k => { const x = Math.sin(k * 99.13 + 7.7) * 43758.5453; return x - Math.floor(x); };
     const ordem = fotos.map((_, i) => i).sort((a, b) => rnd(a + 500) - rnd(b + 500));
     const vez = []; ordem.forEach((i, j) => { vez[i] = j; });
     el.innerHTML = fotos.map((f, i) => {
-      const c = i % cols, r = Math.floor(i / cols);
+      const k = Math.floor(i * cel / n), c = k % cols, r = Math.floor(k / cols);   // espalha também quando sobram células
       const x = Math.max(0, Math.min(W - fw, (c + 0.5) * cw - fw / 2 + (rnd(i) - 0.5) * cw * 0.35));
       const y = Math.max(0, Math.min(H - fh, (r + 0.5) * ch - fh / 2 + (rnd(i + 99) - 0.5) * ch * 0.35));
       const rot = ((rnd(i + 199) - 0.5) * 14).toFixed(1);
