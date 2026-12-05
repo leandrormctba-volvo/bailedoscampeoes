@@ -32,9 +32,9 @@
 
   // 2b) "O ano em números": texto das modalidades
   const nb = D.find(s => s.type === 'numbers');
-  // (16 modalidades: as 15 de antes + o Cartola)
+  // (15 modalidades: a lista de Modalidades já inclui o Cartola By AV)
   if (nb) nb.items = nb.items.map(it => it.n === 15
-    ? Object.assign({}, it, { n: 16, label: 'modalidades esportivas disputadas', sub: 'com a participação de mais de 1000 atletas' }) : it);
+    ? Object.assign({}, it, { label: 'modalidades esportivas disputadas', sub: 'com a participação de mais de 1000 atletas' }) : it);
 
   // 2c) "Atividades" vira "Atividades em destaque" (só as realizadas);
   //     as novidades vão para o slide seguinte, "Novidades", que substitui "Melhorias"
