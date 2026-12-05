@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fundo em loop com caixas — Melhores do Ano AV 2026</title>
+<title>Placa CAIXA em loop — Melhores do Ano AV 2026</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: #000; }
@@ -24,19 +24,22 @@ html, body { height: 100%; overflow: hidden; background: #000; }
   background: radial-gradient(ellipse, rgba(255,250,225,.9), rgba(255,214,120,.3) 35%, transparent 70%); }
 #star svg { position: relative; width: 120px; height: 120px; filter: drop-shadow(0 0 18px rgba(255,214,110,.8)) drop-shadow(0 12px 18px rgba(0,0,0,.5)); }
 
-/* caixas */
-#boxes { position: absolute; left: 0; right: 0; top: 320px; height: 620px; display: flex; justify-content: center; gap: 56px; }
-.box { position: relative; height: 100%; border-radius: 28px; padding: 3px; overflow: hidden;
-  background: linear-gradient(160deg, #fff1c1, #f2b632 30%, #a8680f 55%, #e9b94f 80%, #fff1c1);
-  box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 40px rgba(242,182,50,.18); }
-.box .in { position: absolute; inset: 3px; border-radius: 25px;
-  background: linear-gradient(180deg, rgba(8,48,59,.88), rgba(3,22,28,.92));
-  box-shadow: inset 0 0 0 1px rgba(255,226,160,.25), inset 0 0 80px rgba(242,182,50,.08); }
-.box .in::before { content: ''; position: absolute; inset: 18px; border-radius: 16px; border: 1px solid rgba(255,226,160,.28); }
-.box .sh { position: absolute; top: -30%; bottom: -30%; width: 220px; left: 0; opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,250,225,.22), transparent); transform: skewX(-18deg); mix-blend-mode: screen; }
-.box .gem { position: absolute; width: 16px; height: 16px; background: #f2b632; transform: rotate(45deg); box-shadow: 0 0 14px rgba(255,214,110,.9); }
-.box .gem.t { top: 9px; left: 50%; margin-left: -8px; } .box .gem.b { bottom: 9px; left: 50%; margin-left: -8px; }
+/* palavra no meio (mesmo dourado de MELHORES DO ANO) */
+@font-face { font-family: 'AV Texto'; font-weight: 551 1000; src: local('Volvo Novum 3.1 Bold'), local('VolvoNovum3-Bold'); }
+#word { position: absolute; left: 0; right: 0; top: 330px; display: flex; flex-direction: column; align-items: center; }
+.wbox { position: relative; }
+.w { font-family: 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 900; text-transform: uppercase; white-space: nowrap;
+  font-size: 330px; line-height: 1; letter-spacing: .02em;
+  background: linear-gradient(180deg, #fff6d6 0%, #f6d27a 30%, #f2b632 50%, #a8680f 58%, #e9b94f 78%, #fff1c1 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 8px 0 rgba(60,34,4,.55)) drop-shadow(0 24px 50px rgba(0,0,0,.55)); }
+.w.shine { position: absolute; inset: 0; filter: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
+.rule { display: flex; align-items: center; gap: 30px; margin-top: 40px; }
+.rule i { display: block; width: 420px; height: 3px; background: linear-gradient(90deg, transparent, #f2b632); }
+.rule i.r { background: linear-gradient(90deg, #f2b632, transparent); }
+.rule b { width: 16px; height: 16px; background: #f2b632; transform: rotate(45deg); box-shadow: 0 0 14px rgba(255,214,110,.9); }
 </style>
 </head>
 <body>
@@ -47,13 +50,13 @@ html, body { height: 100%; overflow: hidden; background: #000; }
   <canvas class="layer" id="fx" width="1920" height="1080"></canvas>
   <div id="logo"><img src="../img/logo-associacao-volvo.png" alt="Associação Volvo"></div>
   <div id="star"><div class="glow"></div><div class="flare"></div></div>
-  <div id="boxes"></div>
+  <div id="word"><div class="wbox"><div class="w" id="w1"></div><div class="w shine" id="w2"></div></div><div class="rule"><i></i><b></b><b></b><b></b><i class="r"></i></div></div>
 </div>
 <script>
 /* Fundo em LOOP perfeito: tudo se repete exatamente a cada P segundos.
-   Número de caixas: fundo.html?caixas=1 (padrão 3). Com &gravar, o script de gravação controla o tempo. */
+   Texto: placa-caixa.html?texto=CAIXAS (padrão CAIXA). Com &gravar, o script de gravação controla o tempo. */
 const P = 20, DUR = P;
-const N = Math.max(1, Math.min(4, +(new URLSearchParams(location.search).get('caixas') || 3)));
+const TXT = new URLSearchParams(location.search).get('texto') || 'CAIXA';
 const W = 1920, H = 1080, TAU = Math.PI * 2;
 const $ = id => document.getElementById(id);
 
@@ -88,10 +91,9 @@ const LINES = [[-60, 500, 1180, 1160], [-60, 770, 720, 1160], [1980, 450, 760, 1
 $('lines').innerHTML = LINES.map(l => `<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('');
 const lineEls = [...$('lines').children];
 
-// caixas
-const BW = { 1: 1360, 2: 760, 3: 520, 4: 400 }[N];
-$('boxes').innerHTML = Array.from({ length: N }, () => `<div class="box" style="width:${BW}px"><div class="in"></div><div class="sh"></div><i class="gem t"></i><i class="gem b"></i></div>`).join('');
-const boxes = [...document.querySelectorAll('.box')];
+// palavra
+document.getElementById('w1').textContent = document.getElementById('w2').textContent = TXT;
+const wb = document.querySelector('.wbox'), wsh = document.getElementById('w2');
 
 // brilhos: velocidades e piscadas "redondas" para o loop fechar sem emenda
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -118,15 +120,11 @@ function render(t) {
   const ss = ((t % 10) - 1) / 1.2;
   $('starShine').setAttribute('x', -200 + Math.min(1, Math.max(0, ss)) * 1000);
   document.querySelector('#star .glow').style.opacity = .85 + .15 * Math.sin(t / 5 * TAU);
-  // caixas: flutuam de leve, fora de fase, e um reflexo passa em cada uma
-  boxes.forEach((b, i) => {
-    const ph = i / N * TAU;
-    b.style.transform = `translateY(${(6 * Math.sin(u * TAU * 2 + ph)).toFixed(2)}px)`;
-    const s = b.querySelector('.sh');
-    const p = ((t - 3 - i * .35) % 10 + 10) % 10 / 1.6; // passa a cada 10 s
-    s.style.opacity = p < 1 ? 1 : 0;
-    s.style.left = `${-300 + Math.min(1, p) * (BW + 600)}px`;
-  });
+  // palavra respira de leve e um brilho passa pelas letras a cada 10 s
+  wb.style.transform = `scale(${(1 + .012 * Math.sin(u * TAU * 2)).toFixed(4)})`;
+  const sp = ((t - 2.5) % 10 + 10) % 10 / 1.6;
+  wsh.style.opacity = sp < 1 ? 1 : 0;
+  wsh.style.backgroundPosition = `${(100 - 100 * Math.min(1, sp)).toFixed(2)}% 0`;
   // brilhos caindo
   cx.clearRect(0, 0, W, H);
   cx.globalCompositeOperation = 'lighter';

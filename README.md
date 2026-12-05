@@ -27,8 +27,7 @@ As fotos das modalidades e eventos (pasta `img/fav`) foram publicadas no site Fa
 - Ver a animação no navegador: `vinheta/index.html` (clique para recomeçar)
 - Gerar o vídeo de novo depois de mudar a animação: `python vinheta/gravar.py` e depois `python vinheta/som.py`
 
-## Fundo em loop com caixas
-- Vídeos de 20 s que se repetem sem emenda (fundo da capa + caixas douradas no centro, sem som):
-  `vinheta/fundo-loop-3-caixas.mp4` e `vinheta/fundo-loop-1-caixa.mp4`
-- Animação no navegador: `vinheta/fundo.html?caixas=3` (aceita de 1 a 4 caixas)
-- Gravar de novo: `python vinheta/gravar.py fundo.html "caixas=3" fundo-loop-3-caixas.mp4`
+## Placa "CAIXA" em loop (para o evento)
+- Vídeo de 20 s que se repete sem emenda (fundo da capa + CAIXA em dourado, sem som): `vinheta/placa-caixa-loop.mp4`
+- Animação no navegador: `vinheta/placa-caixa.html` (outra palavra: `placa-caixa.html?texto=CAIXAS`)
+- Gravar de novo: `python vinheta/gravar.py placa-caixa.html "" placa-caixa-loop.mp4`
