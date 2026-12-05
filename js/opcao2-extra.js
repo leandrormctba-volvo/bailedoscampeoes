@@ -11,7 +11,7 @@
   const D = window.DECK;
   // ?v=: força baixar a versão nova dos vídeos (aumentar quando um vídeo for refeito)
   const VER = { vinheta: 2, compilado: 6, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7,
-    xadrez: 8, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8, cartola: 10 };
+    xadrez: 8, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8, cartola: 11 };
   const V = n => 'video/' + n + '.mp4?v=' + (VER[n] || 6);
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
   // versão leve para celular (pasta video/m: 1280x720, formato aceito por qualquer celular)
