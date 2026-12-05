@@ -26,3 +26,9 @@ As fotos das modalidades e eventos (pasta `img/fav`) foram publicadas no site Fa
 - Vídeo pronto (10 s, Full HD, com som): `vinheta/vinheta-melhores-do-ano-2026.mp4`
 - Ver a animação no navegador: `vinheta/index.html` (clique para recomeçar)
 - Gerar o vídeo de novo depois de mudar a animação: `python vinheta/gravar.py` e depois `python vinheta/som.py`
+
+## Fundo em loop com caixas
+- Vídeos de 20 s que se repetem sem emenda (fundo da capa + caixas douradas no centro, sem som):
+  `vinheta/fundo-loop-3-caixas.mp4` e `vinheta/fundo-loop-1-caixa.mp4`
+- Animação no navegador: `vinheta/fundo.html?caixas=3` (aceita de 1 a 4 caixas)
+- Gravar de novo: `python vinheta/gravar.py fundo.html "caixas=3" fundo-loop-3-caixas.mp4`

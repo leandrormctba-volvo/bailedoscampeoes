@@ -1,6 +1,7 @@
 """Grava a vinheta (index.html) em MP4, quadro a quadro, usando o Chrome sem janela.
 
-Uso:  python vinheta/gravar.py            (gera vinheta/vinheta-melhores-do-ano-2026.mp4)
+Uso:  python vinheta/gravar.py            (gera vinheta/video-sem-som.mp4, depois rode som.py)
+      python vinheta/gravar.py fundo.html "caixas=3" fundo-loop-3-caixas.mp4   (fundo em loop)
 Precisa: Chrome, ffmpeg e o pacote websocket-client (pip install websocket-client).
 """
 import base64, json, os, subprocess, sys, tempfile, time, urllib.request
@@ -10,15 +11,16 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 FPS = int(os.environ.get('FPS', 30))
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 PORTA = 9333
-pagina = 'file:///' + os.path.join(AQUI, 'index.html').replace('\\', '/') + '?gravar'
-saida_video = os.path.join(AQUI, 'video-sem-som.mp4')
+arq, extra, saida = (sys.argv[1:4] + [None] * 3)[:3]
+pagina = 'file:///' + os.path.join(AQUI, arq or 'index.html').replace('\\', '/') + '?gravar' + ('&' + extra if extra else '')
+saida_video = os.path.join(AQUI, saida or 'video-sem-som.mp4')
 
 perfil = tempfile.mkdtemp()
 chrome = subprocess.Popen([CHROME, '--headless=new', f'--remote-debugging-port={PORTA}', f'--user-data-dir={perfil}',
                            '--window-size=1920,1080', '--force-device-scale-factor=1', '--hide-scrollbars',
                            '--allow-file-access-from-files', '--disable-gpu-vsync', 'about:blank'])
 try:
-    for _ in range(50):
+    for _ in range(200):
         try:
             alvos = json.load(urllib.request.urlopen(f'http://127.0.0.1:{PORTA}/json'))
             break
