@@ -11,7 +11,7 @@
   const D = window.DECK;
   // ?v=: força baixar a versão nova dos vídeos (aumentar quando um vídeo for refeito)
   const VER = { vinheta: 2, compilado: 5, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7,
-    xadrez: 7, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8 };
+    xadrez: 8, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8, cartola: 8 };
   const V = n => 'video/' + n + '.mp4?v=' + (VER[n] || 6);
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
   // versão leve para celular (pasta video/m: 1280x720, formato aceito por qualquer celular)
@@ -32,8 +32,9 @@
 
   // 2b) "O ano em números": texto das modalidades
   const nb = D.find(s => s.type === 'numbers');
+  // (16 modalidades: as 15 de antes + o Cartola)
   if (nb) nb.items = nb.items.map(it => it.n === 15
-    ? Object.assign({}, it, { label: 'modalidades esportivas disputadas', sub: 'com a participação de mais de 1000 atletas' }) : it);
+    ? Object.assign({}, it, { n: 16, label: 'modalidades esportivas disputadas', sub: 'com a participação de mais de 1000 atletas' }) : it);
 
   // 2c) "Atividades" vira "Atividades em destaque" (só as realizadas);
   //     as novidades vão para o slide seguinte, "Novidades", que substitui "Melhorias"
@@ -105,6 +106,7 @@
   // 3) vídeo de cada modalidade antes dos premiados
   //    chave = nome do esporte no data.js (campo sport)
   const VIDEOS = {
+    'Cartola': 'cartola',               // feito com os cartões das rodadas (pasta cARTOLA)
     'Corrida Associação Volvo': 'corrida',
     'Tênis de Campo': 'tenis',
     'Tênis de Mesa': 'tenis-mesa',
@@ -140,6 +142,15 @@
   if (cdi >= 0) D[cdi] = Object.assign({}, D[cdi], { list: D[cdi].list.flatMap(x => x === 'Fut-7 35+' ? [x, 'Futebol de Campo'] : x === 'Vôlei de Quadra Masculino' ? [VOLEI] : [x]) });
   const f35 = D.findIndex(s => s.type === 'team' && s.sport === 'Fut-7 35+');
   if (f35 >= 0) D.splice(f35 + 1, 0, FUTEBOL);
+  // Cartola (liga do Cartola AV 2026): entra nas modalidades individuais; embaixo do nome, o time de cada um
+  const idi = D.findIndex(s => s.type === 'divider' && /individ/i.test(s.sub || ''));
+  if (idi >= 0) {
+    D.splice(idi + 1, 0, { type: 'champs', group: 'Individuais', sport: 'Cartola', people: [
+      { name: 'Giovane da Rosa', detail: 'Club Inazuma Eleven', place: 1 },
+      { name: 'Adriano Cecilio', detail: 'Tamandayorque F C', place: 2 },
+      { name: 'Everton Luiz dos Santos', detail: 'Coxa 83', place: 3 } ] });
+    D[idi] = Object.assign({}, D[idi], { list: D[idi].list.concat('Cartola') });
+  }
 
   // 3a) ORDEM ALFABÉTICA das modalidades (para não privilegiar ninguém):
   //     nos premiados (dentro de cada grupo: individuais/duplas e coletivas) e nas listas de modalidades
