@@ -11,7 +11,7 @@
   const D = window.DECK;
   // ?v=: força baixar a versão nova dos vídeos (aumentar quando um vídeo for refeito)
   const VER = { vinheta: 2, compilado: 5, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7,
-    xadrez: 7, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7 };
+    xadrez: 7, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8 };
   const V = n => 'video/' + n + '.mp4?v=' + (VER[n] || 6);
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
   // versão leve para celular (pasta video/m: 1280x720, formato aceito por qualquer celular)
@@ -33,7 +33,7 @@
   // 2b) "O ano em números": texto das modalidades
   const nb = D.find(s => s.type === 'numbers');
   if (nb) nb.items = nb.items.map(it => it.n === 15
-    ? Object.assign({}, it, { label: 'modalidades esportivas disputadas', sub: 'com a participação de mais de 100 atletas' }) : it);
+    ? Object.assign({}, it, { label: 'modalidades esportivas disputadas', sub: 'com a participação de mais de 1000 atletas' }) : it);
 
   // 2c) "Atividades" vira "Atividades em destaque" (só as realizadas);
   //     as novidades vão para o slide seguinte, "Novidades", que substitui "Melhorias"
@@ -67,20 +67,21 @@
 
   // 2d) "Próximos passos" vira "O que vem por aí"
   const pi = D.findIndex(s => s.type === 'list' && s.title === 'Próximos passos');
+  // (Réveillon primeiro, na mesma ordem do roteiro)
   if (pi >= 0) D[pi] = Object.assign({}, D[pi], { title: 'O que vem por aí', items: [
+    ['img/proximos/reveillon.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
     ['img/proximos/academia-1.jpg', 'Nova Academia'],
     ['img/proximos/escritorio-1.jpg', 'Novo Escritório AV'],
     ['img/proximos/cosplay.jpg', 'Evento Cosplay'],
-    ['img/proximos/reveillon.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
     ['img/proximos/excursoes.jpg', 'Excursões Internacionais', 'Machu Picchu e Bariloche']
   ], credit: 'Fotos ilustrativas (Wikimedia Commons): Rose Abrams, CC BY 4.0 · Leandro Neumann Ciuffo, CC BY 2.0 · Diego Delso, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0 · Hiroki Ogawa, CC BY 3.0 · davidw, CC BY 2.0',
     // destaques: a cada "próximo" (seta, clique ou botão), um item vem para a frente com a foto; "anterior" volta.
     // Sem foto: aparece "Em breve". Academia e escritório: imagens do projeto (2 fotos largas, uma em cima da outra)
     spot: [
+      { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon.jpg' }] },
       { t: 'Nova Academia', fotos: [{ src: 'img/proximos/academia-1.jpg' }, { src: 'img/proximos/academia-2.jpg' }] },
       { t: 'Novo Escritório AV', fotos: [{ src: 'img/proximos/escritorio-1.jpg' }, { src: 'img/proximos/escritorio-2.jpg' }] },
       { t: 'Evento Cosplay', fotos: [{ src: 'img/proximos/cosplay.jpg' }] },
-      { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon.jpg' }] },
       // excursões: um destaque para cada destino, com 3 fotos (a primeira grande à esquerda)
       { t: 'Excursão Machu Picchu', s: 'Peru', fotos: [
         { src: 'img/proximos/machu-picchu-1.jpg', pos: '45% 50%' },
@@ -151,7 +152,8 @@
     D[di] = Object.assign({}, D[di], { list: D[di].list.slice().sort(ABC) });
   });
   const ml = D.find(s => s.type === 'list' && s.variant === 'sports');
-  if (ml) ml.items = ml.items.slice().sort((a, b) => ABC(a[1], b[1]));
+  if (ml) ml.items = ml.items.slice().sort((a, b) => ABC(a[1], b[1]))
+    .map(it => it[0] === 'ic:fut7' ? ['ic:fut7b'].concat(it.slice(1)) : it); // Fut 7: ícone da bola com o 7
 
   // 3b) premiados: sem "Campeã / Vice-campeã / 3º lugar" embaixo do nome — só a medalha 1º, 2º, 3º ao lado
   //     (categorias como "Categoria Ouro" ou "Dupla Mista" continuam)
@@ -164,23 +166,21 @@
   const bq = D.findIndex(s => s.sport === 'Basquete 3x3');
   if (bq >= 0) D[bq] = Object.assign({}, D[bq], { cols: D[bq].cols.map(c => Object.assign({}, c, { rows: [[c.rows.map(r => r[0]).join('\n'), '', 1]] })) });
 
+  // 3d) cada modalidade: PRIMEIRO os campeões, DEPOIS o vídeo daquela modalidade
   const out = [];
   D.forEach(s => {
     const k = s.sport && VIDEOS[s.sport];
     if (k) {
-      out.push({ type: 'vfile', src: V(k), poster: P(k), title: s.sport });
       // foto dos premiados = um quadro do próprio vídeo (pasta img/videos), no lugar da foto antiga
       s = Object.assign({}, s);
       if (s.type === 'champs') s.photo = 'img/videos/' + k + '.jpg'; else s.img = 'img/videos/' + k + '.jpg';
     }
-    // Corrida: um slide para os 5 km e outro para os 10 km (masculino e feminino lado a lado, 1º ao 3º)
-    if (s.type === 'race' && /corrida/i.test(s.sport)) {
-      const tit = () => ''; // sem "Campeã / Vice / 3º lugar": só a medalha com a colocação
-      s.cols.forEach(c => out.push(Object.assign({}, s, { stage: c.title, cols: [
-        { title: 'Feminino', rows: c.rows.filter(r => r[1] === 'Feminino').map(r => [r[0], tit(r, true), r[2]]) },
-        { title: 'Masculino', rows: c.rows.filter(r => r[1] === 'Masculino').map(r => [r[0], tit(r, false), r[2]]) }
-      ] })));
-    } else out.push(s);
+    // Corrida: 5 km e 10 km num slide só (feminino e masculino de cada distância, 1º ao 3º)
+    if (s.type === 'race' && /corrida/i.test(s.sport))
+      s = Object.assign({}, s, { stage: '5 e 10 km', cols: s.cols.flatMap(c => ['Feminino', 'Masculino'].map(g => (
+        { title: c.title + ' · ' + g, rows: c.rows.filter(r => r[1] === g).map(r => [r[0], '', r[2]]) }))) });
+    out.push(s);
+    if (k) out.push({ type: 'vfile', src: V(k), poster: P(k), title: s.sport });
   });
 
   // 4) nomes: só o primeiro e o último nome em toda a apresentação
@@ -198,6 +198,7 @@
     return [p[0]].concat(p.slice(ini)).join(' ') + (m[2] || '');
   }).join('\n');
   out.forEach(s => {
+    if (s.sport === 'Truco') return; // Truco: nomes completos (pedido do Leandro)
     if (s.cols) s.cols = s.cols.map(c => Object.assign({}, c, { rows: c.rows.map(r => [curto(r[0])].concat(r.slice(1))) }));
     if (s.people) s.people = s.people.map(p => Object.assign({}, p, { name: curto(p.name) }));
     if (s.members) s.members = s.members.map(curto);

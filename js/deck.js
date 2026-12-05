@@ -37,6 +37,8 @@
     volei: '<circle cx="12" cy="12" r="9"/><path d="M12 3c-1.5 4-.5 8.5 3 11.5M3.4 9.6c4.2.9 8.6-.3 11.6-3.4M6.6 19.2c2-3.6 6.2-5.6 11.4-5.4"/>',
     futsal: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.4 2.4-1.3 4H9.9l-1.3-4zM12 3v4.5M15.4 9.9l4.2-1.4M14.1 13.9l2.6 3.7M9.9 13.9l-2.6 3.7M8.6 9.9L4.4 8.5"/>',
     fut7: '<path d="M2.5 19V6.5h19V19"/><path d="M2.5 10.5h19M2.5 14.5h19M7.25 6.5V19M12 6.5V19M16.75 6.5V19" opacity=".45"/><circle cx="17.5" cy="18.5" r="2.6" fill="currentColor" stroke="none"/>',
+    // Fut 7 (Opção 2): bola com o número 7 ao lado
+    fut7b: '<circle cx="9.5" cy="10" r="7"/><path d="M9.5 6.6l2.6 1.9-1 3.1H7.9l-1-3.1zM9.5 3v3.6M12.1 8.5l3.3-1.1M11.1 11.6l2 2.9M7.9 11.6l-2 2.9M6.9 8.5L3.6 7.4"/><path d="M15.6 14.6h5.4l-3.3 7" stroke-width="2"/>',
     basquete: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.2 3.2 3.2 9.6 0 12.8M18.4 5.6c-3.2 3.2-3.2 9.6 0 12.8"/>',
     xadrez: '<path d="M7 20.5h10.5M8.5 20.5c0-3 1.2-5.2 3.6-7.4-2.6.4-4.6-.6-4.6-2.6L11 5l1.4 1.2C16 7 17.5 10.5 17 14.5l-.6 6"/><circle cx="11.2" cy="8.6" r=".9" fill="currentColor"/>',
     tenis: '<ellipse cx="9.5" cy="9" rx="5.6" ry="6.8" transform="rotate(-38 9.5 9)"/><path d="M13.6 13.3l6.6 6.6M6 6.5l7 5.2M7.3 12.6l5.2-6.8" opacity=".55"/><circle cx="19" cy="5" r="2.2"/>',

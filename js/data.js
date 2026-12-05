@@ -156,7 +156,7 @@ window.DECK = [
       { title: 'Ranking 2º semestre', rows: [
         ['Gregory Neulan Lunz', 'Campeão', 1],
         ['Gustavo Aires', 'Vice-campeão', 2],
-        ['Eduardo Diazzi', '3º lugar', 3] ] }
+        ['Eduardo Dias', '3º lugar', 3] ] }
     ] },
 
   { type: 'champs', group: 'Duplas', sport: 'Futevôlei', photo: F('futevolei'),
@@ -175,9 +175,10 @@ window.DECK = [
 
   { type: 'champs', group: 'Duplas', sport: 'Truco', photo: F('truco'),
     people: [
-      { name: 'Altevir Ferraz\nRogério Kramar', detail: 'Dupla campeã', place: 1 },
-      { name: 'Alex Ribeiro', detail: 'Vice-campeão', place: 2 },
-      { name: 'Dilton e Donizete', detail: '3º lugar', place: 3 } ] },
+      // nomes completos: ficha de inscrição do Torneio de Truco 2026
+      { name: 'Altevir de Oliveira Ferraz\nRogério Kramar', detail: 'Dupla campeã', place: 1 },
+      { name: 'Alex Ribeiro de Souza', detail: 'Vice-campeão', place: 2 },
+      { name: 'Dilton Dybas\nDonizete Ribeiro de Jesus', detail: '3º lugar', place: 3 } ] },
 
   { type: 'champs', group: 'Individuais', sport: 'Xadrez', photo: F('xadrez'),
     people: [
