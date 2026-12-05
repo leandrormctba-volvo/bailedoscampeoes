@@ -11,7 +11,7 @@
   const D = window.DECK;
   // ?v=: força baixar a versão nova dos vídeos (aumentar quando um vídeo for refeito)
   const VER = { vinheta: 2, compilado: 5, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7,
-    xadrez: 8, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8, cartola: 8 };
+    xadrez: 8, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8, cartola: 9 };
   const V = n => 'video/' + n + '.mp4?v=' + (VER[n] || 6);
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
   // versão leve para celular (pasta video/m: 1280x720, formato aceito por qualquer celular)
@@ -106,7 +106,7 @@
   // 3) vídeo de cada modalidade antes dos premiados
   //    chave = nome do esporte no data.js (campo sport)
   const VIDEOS = {
-    'Cartola': 'cartola',               // feito com os cartões das rodadas (pasta cARTOLA)
+    'Cartola By AV': 'cartola',               // feito com os cartões das rodadas (pasta cARTOLA)
     'Corrida Associação Volvo': 'corrida',
     'Tênis de Campo': 'tenis',
     'Tênis de Mesa': 'tenis-mesa',
@@ -142,14 +142,14 @@
   if (cdi >= 0) D[cdi] = Object.assign({}, D[cdi], { list: D[cdi].list.flatMap(x => x === 'Fut-7 35+' ? [x, 'Futebol de Campo'] : x === 'Vôlei de Quadra Masculino' ? [VOLEI] : [x]) });
   const f35 = D.findIndex(s => s.type === 'team' && s.sport === 'Fut-7 35+');
   if (f35 >= 0) D.splice(f35 + 1, 0, FUTEBOL);
-  // Cartola (liga do Cartola AV 2026): entra nas modalidades individuais; embaixo do nome, o time de cada um
+  // Cartola By AV (liga de Cartola da AV 2026): entra nas modalidades individuais; embaixo do nome, o time de cada um
   const idi = D.findIndex(s => s.type === 'divider' && /individ/i.test(s.sub || ''));
   if (idi >= 0) {
-    D.splice(idi + 1, 0, { type: 'champs', group: 'Individuais', sport: 'Cartola', people: [
+    D.splice(idi + 1, 0, { type: 'champs', group: 'Individuais', sport: 'Cartola By AV', people: [
       { name: 'Giovane da Rosa', detail: 'Club Inazuma Eleven', place: 1 },
       { name: 'Adriano Cecilio', detail: 'Tamandayorque F C', place: 2 },
       { name: 'Everton Luiz dos Santos', detail: 'Coxa 83', place: 3 } ] });
-    D[idi] = Object.assign({}, D[idi], { list: D[idi].list.concat('Cartola') });
+    D[idi] = Object.assign({}, D[idi], { list: D[idi].list.concat('Cartola By AV') });
   }
 
   // 3a) ORDEM ALFABÉTICA das modalidades (para não privilegiar ninguém):
@@ -164,7 +164,8 @@
     D[di] = Object.assign({}, D[di], { list: D[di].list.slice().sort(ABC) });
   });
   const ml = D.find(s => s.type === 'list' && s.variant === 'sports');
-  if (ml) ml.items = ml.items.slice().sort((a, b) => ABC(a[1], b[1]))
+  if (ml) ml.items = ml.items.map(it => it[1] === 'Cartola' ? [it[0], 'Cartola By AV'].concat(it.slice(2)) : it) // nome oficial
+    .sort((a, b) => ABC(a[1], b[1]))
     .map(it => it[0] === 'ic:fut7' ? ['ic:fut7b'].concat(it.slice(1)) : it); // Fut 7: ícone da bola com o 7
 
   // 3b) premiados: sem "Campeã / Vice-campeã / 3º lugar" embaixo do nome — só a medalha 1º, 2º, 3º ao lado
