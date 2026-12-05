@@ -69,16 +69,16 @@
   const pi = D.findIndex(s => s.type === 'list' && s.title === 'Próximos passos');
   // (Réveillon primeiro, na mesma ordem do roteiro)
   if (pi >= 0) D[pi] = Object.assign({}, D[pi], { title: 'O que vem por aí', items: [
-    ['img/proximos/reveillon.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
+    ['img/proximos/reveillon-brinde.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
     ['img/proximos/academia-1.jpg', 'Nova Academia'],
     ['img/proximos/escritorio-1.jpg', 'Novo Escritório AV'],
     ['img/proximos/cosplay.jpg', 'Evento Cosplay'],
     ['img/proximos/excursoes.jpg', 'Excursões Internacionais', 'Machu Picchu e Bariloche']
-  ], credit: 'Fotos ilustrativas (Wikimedia Commons): Rose Abrams, CC BY 4.0 · Leandro Neumann Ciuffo, CC BY 2.0 · Diego Delso, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0 · Hiroki Ogawa, CC BY 3.0 · davidw, CC BY 2.0',
+  ], credit: 'Fotos ilustrativas (Wikimedia Commons): JuliaC2006, CC BY 4.0 · Rose Abrams, CC BY 4.0 · Diego Delso, CC BY-SA 4.0 · BeluLombari, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0 · Justraveling.com, CC BY-SA 4.0',
     // destaques: a cada "próximo" (seta, clique ou botão), um item vem para a frente com a foto; "anterior" volta.
     // Sem foto: aparece "Em breve". Academia e escritório: imagens do projeto (2 fotos largas, uma em cima da outra)
     spot: [
-      { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon.jpg' }] },
+      { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon-brinde.jpg', pos: '50% 40%' }] },
       { t: 'Nova Academia', fotos: [{ src: 'img/proximos/academia-1.jpg' }, { src: 'img/proximos/academia-2.jpg' }] },
       { t: 'Novo Escritório AV', fotos: [{ src: 'img/proximos/escritorio-1.jpg' }, { src: 'img/proximos/escritorio-2.jpg' }] },
       { t: 'Evento Cosplay', fotos: [{ src: 'img/proximos/cosplay.jpg' }] },
@@ -87,10 +87,11 @@
         { src: 'img/proximos/machu-picchu-1.jpg', pos: '45% 50%' },
         { src: 'img/proximos/machu-picchu-2.jpg' },
         { src: 'img/proximos/machu-picchu-3.jpg' } ] },
+      // Bariloche: a grande é a pista de esqui com neve (Cerro Catedral)
       { t: 'Excursão Bariloche', s: 'Argentina', fotos: [
-        { src: 'img/proximos/bariloche-1.jpg', pos: '40% 50%' },
-        { src: 'img/proximos/bariloche-2.jpg' },
-        { src: 'img/proximos/bariloche-3.jpg', pos: '50% 75%' } ] }
+        { src: 'img/proximos/bariloche-neve.jpg', pos: '35% 60%' },
+        { src: 'img/proximos/bariloche-1.jpg' },
+        { src: 'img/proximos/bariloche-catedral.jpg' } ] }
     ] });
 
   // 2e) slide de ligação entre "Nosso time" e a premiação
