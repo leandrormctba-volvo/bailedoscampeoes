@@ -69,16 +69,16 @@
   const pi = D.findIndex(s => s.type === 'list' && s.title === 'Próximos passos');
   // (Réveillon primeiro, na mesma ordem do roteiro)
   if (pi >= 0) D[pi] = Object.assign({}, D[pi], { title: 'O que vem por aí', items: [
-    ['img/proximos/reveillon-brinde.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
+    ['img/proximos/reveillon-av.jpg', 'Réveillon AV', 'Novidade · pela primeira vez!'],
     ['img/proximos/academia-1.jpg', 'Nova Academia'],
     ['img/proximos/escritorio-1.jpg', 'Novo Escritório AV'],
     ['img/proximos/cosplay.jpg', 'Evento Cosplay'],
     ['img/proximos/excursoes.jpg', 'Excursões Internacionais', 'Machu Picchu e Bariloche']
-  ], credit: 'Fotos ilustrativas (Wikimedia Commons): JuliaC2006, CC BY 4.0 · Rose Abrams, CC BY 4.0 · Diego Delso, CC BY-SA 4.0 · BeluLombari, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0 · Justraveling.com, CC BY-SA 4.0',
+  ], credit: 'Fotos ilustrativas (Wikimedia Commons): Rose Abrams, CC BY 4.0 · Diego Delso, CC BY-SA 4.0 · BeluLombari, CC BY-SA 4.0 · Fernando, CC BY-SA 4.0 · Justraveling.com, CC BY-SA 4.0',
     // destaques: a cada "próximo" (seta, clique ou botão), um item vem para a frente com a foto; "anterior" volta.
     // Sem foto: aparece "Em breve". Academia e escritório: imagens do projeto (2 fotos largas, uma em cima da outra)
     spot: [
-      { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon-brinde.jpg', pos: '50% 40%' }] },
+      { t: 'Réveillon AV', s: 'Novidade · pela primeira vez!', fotos: [{ src: 'img/proximos/reveillon-av.jpg', pos: '30% 50%' }] },
       { t: 'Nova Academia', fotos: [{ src: 'img/proximos/academia-1.jpg' }, { src: 'img/proximos/academia-2.jpg' }] },
       { t: 'Novo Escritório AV', fotos: [{ src: 'img/proximos/escritorio-1.jpg' }, { src: 'img/proximos/escritorio-2.jpg' }] },
       { t: 'Evento Cosplay', fotos: [{ src: 'img/proximos/cosplay.jpg' }] },
@@ -199,7 +199,6 @@
     return [p[0]].concat(p.slice(ini)).join(' ') + (m[2] || '');
   }).join('\n');
   out.forEach(s => {
-    if (s.sport === 'Truco') return; // Truco: nomes completos (pedido do Leandro)
     if (s.cols) s.cols = s.cols.map(c => Object.assign({}, c, { rows: c.rows.map(r => [curto(r[0])].concat(r.slice(1))) }));
     if (s.people) s.people = s.people.map(p => Object.assign({}, p, { name: curto(p.name) }));
     if (s.members) s.members = s.members.map(curto);

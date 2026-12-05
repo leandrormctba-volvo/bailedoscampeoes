@@ -367,14 +367,15 @@ html:not(.portrait) .sbox-t.long { font-size: 56px; }
 #hud .ctrls::before { content: ''; position: absolute; inset: -40px -20px -20px -40px; }
 /* os botões ficam por cima dessa área (senão o clique cai nela e nada acontece) */
 #hud .ctrls > * { position: relative; z-index: 1; }
-#hud:hover .ctrls, #hud:focus-within .ctrls, #hud.open .ctrls { opacity: 1; transform: none; pointer-events: auto; }
-#hud:hover::after, #hud.open::after { opacity: 0; }
+/* os botões (anterior, próximo, auto, PDF) só aparecem depois de clicar nos 3 pontinhos */
+#hud.open .ctrls { opacity: 1; transform: none; pointer-events: auto; }
+#hud.open::after { opacity: 0; }
 /* o ícone continua visível mesmo com o mouse parado (só bem discreto) */
 #hud.hide { opacity: 1; }
 #hud.hide::after { opacity: .35; }
 #hud { pointer-events: none; }
 #hud .ctrls { z-index: 1; }
-#hud:hover::after, #hud.open::after { pointer-events: none; }
+#hud.open::after { pointer-events: none; }
 
 /* estrela "luxo": cintilações nas pontas e brilho mais rico */
 .star-svg.lux { overflow: visible; }

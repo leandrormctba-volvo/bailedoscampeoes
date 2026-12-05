@@ -175,10 +175,10 @@ window.DECK = [
 
   { type: 'champs', group: 'Duplas', sport: 'Truco', photo: F('truco'),
     people: [
-      // nomes completos: ficha de inscrição do Torneio de Truco 2026
+      // nomes: ficha de inscrição do Torneio de Truco 2026 (na tela, só o primeiro e o último nome)
       { name: 'Altevir de Oliveira Ferraz\nRogério Kramar', detail: 'Dupla campeã', place: 1 },
       { name: 'Alex Ribeiro de Souza', detail: 'Vice-campeão', place: 2 },
-      { name: 'Dilton Dybas\nDonizete Ribeiro de Jesus', detail: '3º lugar', place: 3 } ] },
+      { name: 'Donizete Ribeiro\nDilton Dybas', detail: '3º lugar', place: 3 } ] },
 
   { type: 'champs', group: 'Individuais', sport: 'Xadrez', photo: F('xadrez'),
     people: [

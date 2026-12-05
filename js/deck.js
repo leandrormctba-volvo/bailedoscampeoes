@@ -688,6 +688,8 @@
   // Opção 2: clique em qualquer lugar da tela vira a página — lado direito avança, lado esquerdo volta
   // celular: tocar no ícone abre/fecha os controles
   document.getElementById('hud').addEventListener('click', e => { if (e.target.id === 'hud') e.currentTarget.classList.toggle('open'); });
+  // Opção 2: os botões só aparecem pelos 3 pontinhos; clicar fora (ou deixar o mouse parado) fecha de novo
+  if (window.O2_SPORTBOX) addEventListener('click', e => { if (!e.target.closest('#hud')) document.getElementById('hud').classList.remove('open'); }, true);
   if (window.O2_SPORTBOX) addEventListener('click', e => {
     if (e.button !== 0 || e.target.closest('#hud, a, button, input, iframe, .vitem, [data-vpause], [data-next]')) return;
     if (e.clientX >= innerWidth / 2) next(); else prev();
@@ -711,7 +713,7 @@
   // esconde os controles quando o mouse fica parado
   const hud = document.getElementById('hud'); let hT;
   // controles (e o botão de pausar do vídeo) só aparecem quando o mouse se mexe ou a tela é tocada
-  function wake() { hud.classList.remove('hide'); document.documentElement.classList.remove('idle'); document.body.style.cursor = ''; clearTimeout(hT); hT = setTimeout(() => { hud.classList.add('hide'); document.documentElement.classList.add('idle'); document.body.style.cursor = 'none'; }, 2500); }
+  function wake() { hud.classList.remove('hide'); document.documentElement.classList.remove('idle'); document.body.style.cursor = ''; clearTimeout(hT); hT = setTimeout(() => { hud.classList.add('hide'); if (window.O2_SPORTBOX && !hud.matches(':hover')) hud.classList.remove('open'); document.documentElement.classList.add('idle'); document.body.style.cursor = 'none'; }, 2500); }
   addEventListener('mousemove', wake); addEventListener('touchstart', wake, { passive: true }); wake(); // no celular: aparece ao tocar
 
   window.__go = n => go(n - 1);
