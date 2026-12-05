@@ -10,8 +10,8 @@
 (function () {
   const D = window.DECK;
   // ?v=: força baixar a versão nova dos vídeos (aumentar quando um vídeo for refeito)
-  const VER = { vinheta: 2, compilado: 5, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7,
-    xadrez: 8, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8, cartola: 9 };
+  const VER = { vinheta: 2, compilado: 6, futevolei: 3, futebol: 3, tenis: 7, 'tenis-mesa': 7, 'volei-areia': 7, voleibol: 7,
+    xadrez: 8, fut7: 7, 'fut7-feminino': 7, 'fut7-35': 7, corrida: 8, cartola: 10 };
   const V = n => 'video/' + n + '.mp4?v=' + (VER[n] || 6);
   const P = n => 'video/poster/' + n + '.jpg'; // capa do vídeo (aparece enquanto carrega e no PDF)
   // versão leve para celular (pasta video/m: 1280x720, formato aceito por qualquer celular)
@@ -167,6 +167,7 @@
   if (ml) ml.items = ml.items.map(it => it[1] === 'Cartola' ? [it[0], 'Cartola By AV'].concat(it.slice(2)) : it) // nome oficial
     .sort((a, b) => ABC(a[1], b[1]))
     .map(it => it[0] === 'ic:fut7' ? ['ic:fut7b'].concat(it.slice(1)) : it); // Fut 7: ícone da bola com o 7
+  if (ml) delete ml.cta; // sem o botão "Assistir ao vídeo" no slide de Modalidades
 
   // 3b) premiados: sem "Campeã / Vice-campeã / 3º lugar" embaixo do nome — só a medalha 1º, 2º, 3º ao lado
   //     (categorias como "Categoria Ouro" ou "Dupla Mista" continuam)
@@ -179,7 +180,8 @@
   const bq = D.findIndex(s => s.sport === 'Basquete 3x3');
   if (bq >= 0) D[bq] = Object.assign({}, D[bq], { cols: D[bq].cols.map(c => Object.assign({}, c, { rows: [[c.rows.map(r => r[0]).join('\n'), '', 1]] })) });
 
-  // 3d) cada modalidade: PRIMEIRO os campeões, DEPOIS o vídeo daquela modalidade
+  // 3d) cada modalidade: os campeões, DEPOIS o vídeo daquela modalidade e, no fim, os campeões DE NOVO
+  //     (a tela repetida fica na tela enquanto os campeões sobem ao palco)
   const out = [];
   D.forEach(s => {
     const k = s.sport && VIDEOS[s.sport];
@@ -193,7 +195,7 @@
       s = Object.assign({}, s, { stage: '5 e 10 km', cols: s.cols.flatMap(c => ['Feminino', 'Masculino'].map(g => (
         { title: c.title + ' · ' + g, rows: c.rows.filter(r => r[1] === g).map(r => [r[0], '', r[2]]) }))) });
     out.push(s);
-    if (k) out.push({ type: 'vfile', src: V(k), poster: P(k), title: s.sport });
+    if (k) out.push({ type: 'vfile', src: V(k), poster: P(k), title: s.sport }, Object.assign({}, s));
   });
 
   // 4) nomes: só o primeiro e o último nome em toda a apresentação
