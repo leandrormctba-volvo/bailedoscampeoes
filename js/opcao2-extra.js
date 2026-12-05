@@ -25,6 +25,11 @@
   // (montada ao vivo: fundo na tela toda, brilhos caindo e logo no rodapé)
   // capa = vinheta animada (toca ao abrir e fica repetindo até mudar de slide)
   if (ci >= 0) D[ci] = { type: 'vfile', src: V('vinheta'), poster: P('vinheta'), title: 'Melhores do Ano 2026', hold: true };
+  // 1b) logo depois da vinheta: vídeo do Centro de Eventos AV (orientações de segurança) e a vinheta de novo,
+  //     antes de "O ano em números"
+  if (ci >= 0) D.splice(ci + 1, 0,
+    { type: 'vfile', src: V('centro-eventos'), poster: P('centro-eventos'), title: 'Centro de Eventos AV' },
+    { type: 'vfile', src: V('vinheta'), poster: P('vinheta'), title: 'Melhores do Ano 2026', hold: true });
 
   // 2) vídeo do slide 4 = compilado das modalidades
   const vi = D.findIndex(s => s.type === 'video');
